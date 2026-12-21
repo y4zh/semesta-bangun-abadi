@@ -101,14 +101,9 @@ nav.main a.btn:hover{background:var(--wa-dark)}
 }
 .hero-facts li{display:flex;align-items:center;gap:9px}
 .hero-facts li::before{content:"";width:8px;height:8px;background:var(--accent);flex:none}
-.drawing{
-  background:var(--ink-2);border:1px solid rgba(255,255,255,.16);
-  border-radius:var(--radius);padding:22px;
-}
-.drawing figcaption{
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  color:#aebfd0;font-size:.85rem;font-weight:600;margin-top:14px;
-}
+.hero-art{margin:0;background:#f7ead2;border:1px solid rgba(255,255,255,.22);border-radius:16px;overflow:hidden}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-art figcaption{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 18px;color:#5b4a33;font-weight:600;font-size:var(--text-small)}
 
 /* Klien */
 .klien{padding-bottom:20px}

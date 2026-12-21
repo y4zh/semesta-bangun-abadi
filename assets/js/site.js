@@ -29,11 +29,10 @@ function segarkanKontak() {
 
 /* ---------- Galeri website ---------- */
 const ART = {
-  sipil: '<svg width="190" height="120" viewBox="0 0 190 120" aria-hidden="true"><g fill="none" stroke="#0b2239" stroke-width="3"><path d="M35 105V55l60-38 60 38v50"/><path d="M75 105V72h40v33M35 55h120"/></g><rect x="35" y="105" width="120" height="5" fill="#e85d04"/></svg>',
-  me: '<svg width="190" height="120" viewBox="0 0 190 120" aria-hidden="true"><g fill="none" stroke="#0b2239" stroke-width="3"><rect x="55" y="18" width="80" height="88" rx="6"/><path d="M72 40h46M72 58h46M72 76h28"/></g><circle cx="122" cy="88" r="6" fill="#e85d04"/></svg>',
-  renovasi: '<svg width="190" height="120" viewBox="0 0 190 120" aria-hidden="true"><g fill="none" stroke="#0b2239" stroke-width="3"><path d="M35 105V42h120v63"/><path d="M35 42l12-18h96l12 18M58 105V72h34v33M108 72h30v22h-30z"/></g><rect x="35" y="105" width="120" height="5" fill="#e85d04"/></svg>'
+  sipil: "assets/img/galeri-sipil.webp",
+  me: "assets/img/galeri-me.webp",
+  renovasi: "assets/img/galeri-renovasi.webp"
 };
-const ART_BG = { sipil: "#e8edf2", me: "#f3ece4", renovasi: "#eef0ea" };
 let saringanGaleri = "semua";
 function renderGaleri() {
   const grid = document.getElementById("galeriGrid");
@@ -47,7 +46,7 @@ function renderGaleri() {
   }
   grid.innerHTML = hasil.map(function (pr) {
     return '<figure class="galeri-card" data-kategori="' + esc(pr.kategori) + '">' +
-      '<div class="art" style="background:' + (ART_BG[pr.kategori] || "#e8edf2") + '">' + (ART[pr.kategori] || ART.sipil) + "</div>" +
+      '<div class="art"><img src="' + (ART[pr.kategori] || ART.sipil) + '" alt="Ilustrasi ' + esc(pr.judul) + '" loading="lazy" width="1100" height="825"></div>' +
       "<figcaption><strong>" + esc(pr.judul) + "</strong><span>" +
       esc(NAMA_KATEGORI[pr.kategori] || pr.kategori) + ", " + esc(pr.keterangan) +
       "</span></figcaption></figure>";
