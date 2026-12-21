@@ -39,7 +39,7 @@ document.getElementById("formLogin").addEventListener("submit", function (e) {
     bukaAdmin();
     toast("Masuk sebagai admin demo");
   } else {
-    status.textContent = "Username atau password salah. Pakai akun dummy di kotak kuning di atas.";
+    status.textContent = "Username atau password salah. Coba periksa lagi.";
   }
 });
 document.getElementById("btnLogout").addEventListener("click", function () {

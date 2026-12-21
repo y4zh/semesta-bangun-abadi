@@ -264,9 +264,6 @@ body.admin-mode header,body.admin-mode main,body.admin-mode footer,body.admin-mo
 .login-card{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 28px}
 .login-card h2{font-size:1.65rem;margin:18px 0 6px}
 .login-card .lead{margin-top:0}
-.dummy-box{background:#fdf3e7;border:1px solid #f0d9bd;border-radius:11px;padding:14px 16px;margin:20px 0;font-size:var(--text-small)}
-.dummy-box strong{display:block;margin-bottom:3px}
-.dummy-box code{font-family:ui-monospace,Menlo,monospace;background:#fff;padding:1px 6px;border-radius:5px;border:1px solid #ecd9c2}
 .admin-layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
 .admin-layout>*{min-width:0}
 .admin-side{background:var(--ink);color:#dbe5ee;padding:22px 16px;display:flex;flex-direction:column;gap:6px}

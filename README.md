@@ -24,12 +24,9 @@ assets/
 - Dashboard admin: ringkasan, leads masuk, galeri proyek, pengaturan
 - Export, import, dan reset data demo
 
-## Akun dummy
+## Akun admin demo
 
-Klik Login Admin di menu atas.
-
-- Username: `admin`
-- Password: `semesta123`
+Klik Login Admin di menu atas. Kredensial demo dibagikan terpisah oleh pemilik website, tidak ditulis di repo ini.
 
 ## Catatan penting
 
