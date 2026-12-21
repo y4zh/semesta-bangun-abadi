@@ -1,753 +1,472 @@
-(function () {
-  var cfg = window.SBA_CONFIG;
-  var listeners = [];
+(function (global) {
+  'use strict';
 
-  function generateId(prefix) {
-    return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
-  }
+  const CONFIG = global.SBA.CONFIG;
 
-  function createDefaultState() {
+  function createSeedData() {
     return {
-      version: cfg.schemaVersion,
+      schemaVersion: CONFIG.schemaVersion,
       settings: {
-        whatsapp: "",
-        email: "",
-        address: "",
-        hours: ""
+        whatsapp: '',
+        email: '',
+        address: '',
+        hours: ''
       },
-      projects: [
+      gallery: [
         {
-          id: "prj-contoh-1",
-          title: "Rumah tinggal dua lantai",
-          category: "Sipil",
-          description: "Pekerjaan struktur bawah, struktur beton bertulang dua lantai, dinding bata, rangka atap, dan penyelesaian lantai sesuai gambar arsitektur.",
-          scope: "Fondasi, kolom dan balok beton, pasangan dinding, atap, serta finishing.",
-          image: "assets/img/sipil.webp",
-          imagePosition: "center center",
+          id: 'gal-1',
+          title: 'Rumah tinggal 2 lantai',
+          category: 'Sipil',
+          summary: 'Pembangunan struktur beton bertulang, pasangan dinding, rangka atap, hingga penyelesaian akhir rumah tinggal.',
+          image: 'assets/img/layanan-sipil.webp',
+          cropClass: '',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-01T09:00:00.000Z"
+          isSample: true
         },
         {
-          id: "prj-contoh-2",
-          title: "Gudang dan area produksi",
-          category: "Sipil",
-          description: "Konstruksi bangunan bentang lebar untuk penyimpanan barang dan aktivitas produksi dengan lantai beton rata serta akses keluar masuk armada.",
-          scope: "Pekerjaan tanah, pondasi setempat, struktur baja, lantai beton, dan dinding.",
-          image: "assets/img/hero.webp",
-          imagePosition: "center center",
+          id: 'gal-2',
+          title: 'Gudang dan area produksi',
+          category: 'Sipil',
+          summary: 'Konstruksi pondasi beban berat, struktur portal baja, pengecoran lantai kerja, dan saluran drainase kawasan.',
+          image: 'assets/img/layanan-sipil.webp',
+          cropClass: 'crop-top-right',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-02T09:00:00.000Z"
+          isSample: true
         },
         {
-          id: "prj-contoh-3",
-          title: "Panel distribusi listrik",
-          category: "M&E",
-          description: "Perakitan panel MDP dan SDP, penataan jalur kabel pada tray, penyeimbangan beban fasa, serta pengujian tahanan isolasi.",
-          scope: "Panel distribusi, kabel feeder, proteksi arus lebih, dan grounding.",
-          image: "assets/img/me.webp",
-          imagePosition: "left center",
+          id: 'gal-3',
+          title: 'Panel distribusi listrik',
+          category: 'M&E',
+          summary: 'Perakitan panel MDP/SDP, penataan jalur kabel daya, grounding, serta pengujian keseimbangan beban listrik.',
+          image: 'assets/img/layanan-me.webp',
+          cropClass: '',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-03T09:00:00.000Z"
+          isSample: true
         },
         {
-          id: "prj-contoh-4",
-          title: "Perpipaan dan tata udara",
-          category: "M&E",
-          description: "Pemasangan jalur air bersih dan air buangan, pompa transfer, ducting AC, serta exhaust ventilation untuk ruangan komersial dan kantor.",
-          scope: "Jalur pipa air, unit pompa, ducting udara, isolasi, dan uji fungsi.",
-          image: "assets/img/me.webp",
-          imagePosition: "right center",
+          id: 'gal-4',
+          title: 'Perpipaan dan tata udara',
+          category: 'M&E',
+          summary: 'Pemasangan ducting AC sentral, exhaust ventilasi, serta instalasi jaringan pipa air bersih dan pembuangan.',
+          image: 'assets/img/layanan-me.webp',
+          cropClass: 'crop-top-left',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-04T09:00:00.000Z"
+          isSample: true
         },
         {
-          id: "prj-contoh-5",
-          title: "Renovasi ruko",
-          category: "Renovasi",
-          description: "Peremajaan fasad bangunan dua lantai, perbaikan atap dan talang, pengecatan ulang eksterior, serta penataan ruang usaha di lantai dasar.",
-          scope: "Perancah kerja, penggantian genteng, perbaikan plester, cat fasad, dan partisi.",
-          image: "assets/img/renovasi.webp",
-          imagePosition: "left center",
+          id: 'gal-5',
+          title: 'Renovasi ruko',
+          category: 'Renovasi',
+          summary: 'Pembaruan fasad bangunan usaha, penggantian genteng, pengecatan eksterior dengan perancah, dan ubah tata ruang.',
+          image: 'assets/img/layanan-renovasi.webp',
+          cropClass: '',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-05T09:00:00.000Z"
+          isSample: true
         },
         {
-          id: "prj-contoh-6",
-          title: "Perawatan gedung perkantoran",
-          category: "Renovasi",
-          description: "Pemeliharaan berkala kebocoran atap, perbaikan plafon dan keramik rusak, pengecekan panel penerangan, serta pengecatan area umum.",
-          scope: "Inspeksi berkala, waterproofing dak, perbaikan plafon, listrik, dan sanitasi.",
-          image: "assets/img/renovasi.webp",
-          imagePosition: "right top",
+          id: 'gal-6',
+          title: 'Perawatan gedung perkantoran',
+          category: 'Renovasi',
+          summary: 'Pemeliharaan berkala kebocoran atap, waterproofing dak, perbaikan plafon, pengecatan, dan utilitas ruang kerja.',
+          image: 'assets/img/layanan-renovasi.webp',
+          cropClass: 'crop-right',
           visible: true,
-          isSample: true,
-          updatedAt: "2026-12-06T09:00:00.000Z"
+          isSample: true
         }
       ],
       leads: [
         {
-          id: "lead-contoh-1",
-          name: "Contoh: Bpk. Hendra Pratama",
-          phone: "6280000000101",
-          service: "Konstruksi Sipil",
-          location: "Bekasi, Jawa Barat",
-          needs: "Rencana bangun rumah tinggal dua lantai di lahan 120 m2, sudah punya denah awal.",
-          status: "Baru",
-          source: "Data contoh",
-          isSample: true,
-          createdAt: "2026-12-19T03:15:00.000Z"
+          id: 'lead-demo-1',
+          name: 'Contoh: Hendra Wijaya',
+          phone: '628110000001',
+          service: 'Konstruksi Sipil',
+          location: 'Bekasi, Jawa Barat',
+          notes: 'Data contoh simulasi demo untuk rencana pembangunan gudang penyimpanan material 1 lantai.',
+          status: 'Baru',
+          createdAt: '2026-12-18T09:15:00.000Z',
+          isSample: true
         },
         {
-          id: "lead-contoh-2",
-          name: "Contoh: Ibu Ratna Sari",
-          phone: "6280000000102",
-          service: "Renovasi & Pemeliharaan",
-          location: "Surabaya, Jawa Timur",
-          needs: "Renovasi fasad ruko dua lantai, perbaikan atap bocor, dan pengecatan ulang luar dalam.",
-          status: "Dihubungi",
-          source: "Data contoh",
-          isSample: true,
-          createdAt: "2026-12-17T06:40:00.000Z"
+          id: 'lead-demo-2',
+          name: 'Contoh: Ratna Kusuma',
+          phone: '628110000002',
+          service: 'Mechanical & Electrical (M&E)',
+          location: 'Semarang, Jawa Tengah',
+          notes: 'Data contoh simulasi demo untuk peremajaan panel distribusi listrik dan ducting ruang rapat.',
+          status: 'Survei',
+          createdAt: '2026-12-19T14:30:00.000Z',
+          isSample: true
         },
         {
-          id: "lead-contoh-3",
-          name: "Contoh: PT Karya Logistik (Simulasi)",
-          phone: "6280000000103",
-          service: "Mechanical & Electrical",
-          location: "Tangerang, Banten",
-          needs: "Penataan ulang panel distribusi gudang dan penambahan jalur exhaust fan area bongkar muat.",
-          status: "Survei",
-          source: "Data contoh",
-          isSample: true,
-          createdAt: "2026-12-14T08:20:00.000Z"
-        },
-        {
-          id: "lead-contoh-4",
-          name: "Contoh: Bagian Umum (Simulasi Instansi)",
-          phone: "6280000000104",
-          service: "Renovasi & Pemeliharaan",
-          location: "Semarang, Jawa Tengah",
-          needs: "Permintaan RAB pemeliharaan dak beton, plafon koridor, dan perbaikan instalasi air.",
-          status: "Penawaran",
-          source: "Data contoh",
-          isSample: true,
-          createdAt: "2026-12-10T04:10:00.000Z"
-        },
-        {
-          id: "lead-contoh-5",
-          name: "Contoh: Bpk. Wahyu Hidayat",
-          phone: "6280000000105",
-          service: "Konstruksi Sipil",
-          location: "Bandung, Jawa Barat",
-          needs: "Pekerjaan pagar keliling, saluran drainase, dan perkerasan area parkir.",
-          status: "Selesai",
-          source: "Data contoh",
-          isSample: true,
-          createdAt: "2026-12-03T07:05:00.000Z"
+          id: 'lead-demo-3',
+          name: 'Contoh: Dimas Prakoso',
+          phone: '628110000003',
+          service: 'Renovasi & Pemeliharaan',
+          location: 'Surabaya, Jawa Timur',
+          notes: 'Data contoh simulasi demo untuk perbaikan atap bocor dan pengecatan fasad ruko 2 lantai.',
+          status: 'Penawaran',
+          createdAt: '2026-12-20T11:00:00.000Z',
+          isSample: true
         }
       ]
     };
   }
 
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  function cleanText(value, maxLength) {
+    return String(value || '').trim().slice(0, maxLength);
   }
 
-  function sanitizeText(value, maxLen) {
-    var str = String(value == null ? "" : value).trim();
-    if (typeof maxLen === "number" && str.length > maxLen) {
-      return str.slice(0, maxLen);
-    }
-    return str;
-  }
-
-  function sanitizeImageUrl(url) {
-    var raw = String(url || "").trim();
-    if (!raw) {
-      return "assets/img/hero.webp";
-    }
-    if (/^assets\/img\/[a-zA-Z0-9._-]+$/.test(raw)) {
-      return raw;
-    }
-    try {
-      var parsed = new URL(raw);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-        return parsed.href;
-      }
-    } catch (err) {
-      return "assets/img/hero.webp";
-    }
-    return "assets/img/hero.webp";
-  }
-
-  function normalizePhone(input) {
-    var digits = String(input || "").replace(/\D/g, "");
+  function normalizePhoneTo62(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
     if (!digits) {
-      return "";
+      return '';
     }
-    if (digits.startsWith("0")) {
-      return "62" + digits.slice(1);
+    if (digits.startsWith('08')) {
+      return '62' + digits.slice(1);
     }
-    if (digits.startsWith("8")) {
-      return "62" + digits;
+    if (digits.startsWith('8')) {
+      return '62' + digits;
     }
     return digits;
   }
 
-  function isValidCompanyWa(input) {
-    var digits = String(input || "").replace(/\D/g, "");
-    return /^628\d{7,13}$/.test(digits);
-  }
-
-  function isValidLeadPhone(input) {
-    var normalized = normalizePhone(input);
-    return /^62\d{8,14}$/.test(normalized);
-  }
-
-  function isValidEmail(input) {
-    var val = String(input || "").trim();
-    if (!val) {
+  function isValidCompanyWhatsApp(value) {
+    if (!value) {
       return true;
     }
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    return /^628[0-9]{7,12}$/.test(value);
   }
 
-  function formatPhoneDisplay(input) {
-    var digits = String(input || "").replace(/\D/g, "");
-    if (!digits) {
-      return "";
-    }
-    if (digits.startsWith("62")) {
-      var rest = digits.slice(2);
-      var chunks = rest.match(/.{1,4}/g) || [rest];
-      return "+62 " + chunks.join("-");
-    }
-    return digits;
+  function isValidClientPhone(value) {
+    const normalized = normalizePhoneTo62(value);
+    return /^628[0-9]{7,12}$/.test(normalized);
   }
 
-  function buildWhatsAppUrl(phone, message) {
-    var normalized = normalizePhone(phone);
-    if (!/^62\d{8,14}$/.test(normalized)) {
-      return "";
+  function isValidEmail(value) {
+    if (!value) {
+      return true;
     }
-    var base = "https://wa.me/" + normalized;
-    if (message) {
-      return base + "?text=" + encodeURIComponent(message);
-    }
-    return base;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
 
-  function formatDateTimeId(iso) {
-    if (!iso) {
-      return "-";
+  function isSafeImagePath(value) {
+    const str = String(value || '').trim();
+    if (CONFIG.allowedLocalImages.indexOf(str) !== -1) {
+      return true;
     }
-    var date = new Date(iso);
-    if (Number.isNaN(date.getTime())) {
-      return "-";
-    }
-    try {
-      return new Intl.DateTimeFormat("id-ID", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      }).format(date);
-    } catch (err) {
-      return date.toISOString().slice(0, 10);
-    }
+    return /^https:\/\/[^\s"'<>]+$/i.test(str);
   }
 
-  function statusClassName(status) {
-    var map = {
-      "Baru": "status-baru",
-      "Dihubungi": "status-dihubungi",
-      "Survei": "status-survei",
-      "Penawaran": "status-penawaran",
-      "Selesai": "status-selesai",
-      "Batal": "status-batal"
-    };
-    return map[status] || "status-baru";
-  }
-
-  function safeImagePosition(pos) {
-    var allowed = ["center center", "left center", "right center", "center top", "right top"];
-    return allowed.indexOf(pos) >= 0 ? pos : "center center";
-  }
-
-  function normalizeState(raw) {
-    var fallback = createDefaultState();
-    if (!raw || typeof raw !== "object") {
-      return fallback;
+  function validateAndSanitizePayload(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return { ok: false, error: 'Struktur berkas JSON harus berupa objek utama.' };
     }
-    var settingsRaw = raw.settings && typeof raw.settings === "object" ? raw.settings : {};
-    var waClean = String(settingsRaw.whatsapp || "").replace(/\D/g, "");
-    var settings = {
-      whatsapp: isValidCompanyWa(waClean) ? waClean : "",
-      email: isValidEmail(settingsRaw.email) ? sanitizeText(settingsRaw.email, 120) : "",
-      address: sanitizeText(settingsRaw.address, 400),
-      hours: sanitizeText(settingsRaw.hours, 120)
+
+    if (!raw.settings || typeof raw.settings !== 'object' || Array.isArray(raw.settings)) {
+      return { ok: false, error: 'Properti settings tidak ditemukan atau tidak valid.' };
+    }
+
+    if (!Array.isArray(raw.gallery)) {
+      return { ok: false, error: 'Properti gallery harus berupa daftar array.' };
+    }
+
+    if (!Array.isArray(raw.leads)) {
+      return { ok: false, error: 'Properti leads harus berupa daftar array.' };
+    }
+
+    if (raw.gallery.length > 100 || raw.leads.length > 500) {
+      return { ok: false, error: 'Jumlah data melebihi batas aman penyimpanan lokal.' };
+    }
+
+    const whatsapp = cleanText(raw.settings.whatsapp, 16).replace(/\D/g, '');
+    if (!isValidCompanyWhatsApp(whatsapp)) {
+      return { ok: false, error: 'Format WhatsApp di settings harus kosong atau diawali 628 (10 hingga 15 digit).' };
+    }
+
+    const email = cleanText(raw.settings.email, 120);
+    if (!isValidEmail(email)) {
+      return { ok: false, error: 'Format email di settings tidak valid.' };
+    }
+
+    const settings = {
+      whatsapp: whatsapp,
+      email: email,
+      address: cleanText(raw.settings.address, 300),
+      hours: cleanText(raw.settings.hours, 120)
     };
 
-    var projects = Array.isArray(raw.projects)
-      ? raw.projects.map(function (p, index) {
-          var category = cfg.galleryCategories.indexOf(p && p.category) >= 0 ? p.category : "Sipil";
-          return {
-            id: sanitizeText(p && p.id, 80) || generateId("prj-" + index),
-            title: sanitizeText(p && p.title, 120) || "Jenis pekerjaan",
-            category: category,
-            description: sanitizeText(p && p.description, 450),
-            scope: sanitizeText(p && p.scope, 240),
-            image: sanitizeImageUrl(p && p.image),
-            imagePosition: safeImagePosition(p && p.imagePosition),
-            visible: !(p && p.visible === false),
-            isSample: Boolean(p && p.isSample),
-            updatedAt: p && typeof p.updatedAt === "string" ? p.updatedAt : new Date().toISOString()
-          };
-        })
-      : fallback.projects;
+    const allowedCrops = ['', 'crop-top-right', 'crop-top-left', 'crop-right'];
+    const gallery = [];
 
-    var leads = Array.isArray(raw.leads)
-      ? raw.leads.map(function (l, index) {
-          var status = cfg.leadStatuses.indexOf(l && l.status) >= 0 ? l.status : "Baru";
-          return {
-            id: sanitizeText(l && l.id, 80) || generateId("lead-" + index),
-            name: sanitizeText(l && l.name, 120) || "Tanpa nama",
-            phone: normalizePhone(l && l.phone),
-            service: sanitizeText(l && l.service, 80) || "Lainnya",
-            location: sanitizeText(l && l.location, 160),
-            needs: sanitizeText(l && l.needs, 1000),
-            status: status,
-            source: sanitizeText(l && l.source, 60) || "Manual",
-            isSample: Boolean(l && l.isSample),
-            createdAt: l && typeof l.createdAt === "string" ? l.createdAt : new Date().toISOString()
-          };
-        })
-      : fallback.leads;
+    for (let i = 0; i < raw.gallery.length; i += 1) {
+      const item = raw.gallery[i];
+      if (!item || typeof item !== 'object') {
+        return { ok: false, error: 'Salah satu item galeri tidak valid.' };
+      }
+      const title = cleanText(item.title, 100);
+      const category = cleanText(item.category, 30);
+      const summary = cleanText(item.summary, 320);
+      const image = cleanText(item.image, 300);
+      const cropClass = allowedCrops.indexOf(item.cropClass) !== -1 ? item.cropClass : '';
+
+      if (!title || !summary) {
+        return { ok: false, error: 'Judul dan ringkasan item galeri wajib diisi.' };
+      }
+      if (CONFIG.allowedCategories.indexOf(category) === -1) {
+        return { ok: false, error: 'Kategori galeri tidak dikenali: ' + category };
+      }
+      if (!isSafeImagePath(image)) {
+        return { ok: false, error: 'Path gambar galeri tidak diizinkan.' };
+      }
+
+      gallery.push({
+        id: cleanText(item.id, 60) || ('gal-' + Date.now() + '-' + i),
+        title: title,
+        category: category,
+        summary: summary,
+        image: image,
+        cropClass: cropClass,
+        visible: Boolean(item.visible),
+        isSample: Boolean(item.isSample)
+      });
+    }
+
+    const leads = [];
+
+    for (let i = 0; i < raw.leads.length; i += 1) {
+      const item = raw.leads[i];
+      if (!item || typeof item !== 'object') {
+        return { ok: false, error: 'Salah satu item leads tidak valid.' };
+      }
+      const name = cleanText(item.name, 100);
+      const phone = normalizePhoneTo62(cleanText(item.phone, 20));
+      const service = cleanText(item.service, 80);
+      const location = cleanText(item.location, 120);
+      const notes = cleanText(item.notes, 1000);
+      const status = CONFIG.allowedStatuses.indexOf(item.status) !== -1 ? item.status : 'Baru';
+
+      if (!name || !service || !location) {
+        return { ok: false, error: 'Nama, jenis pekerjaan, dan lokasi pada data leads wajib diisi.' };
+      }
+
+      const parsedDate = Date.parse(item.createdAt);
+      const createdAt = Number.isNaN(parsedDate) ? new Date().toISOString() : new Date(parsedDate).toISOString();
+
+      leads.push({
+        id: cleanText(item.id, 60) || ('lead-' + Date.now() + '-' + i),
+        name: name,
+        phone: phone,
+        service: service,
+        location: location,
+        notes: notes,
+        status: status,
+        createdAt: createdAt,
+        isSample: Boolean(item.isSample)
+      });
+    }
 
     return {
-      version: cfg.schemaVersion,
-      settings: settings,
-      projects: projects,
-      leads: leads
+      ok: true,
+      data: {
+        schemaVersion: CONFIG.schemaVersion,
+        settings: settings,
+        gallery: gallery,
+        leads: leads
+      }
     };
   }
 
-  function loadState() {
+  let memoryCache = createSeedData();
+
+  function loadData() {
     try {
-      var saved = window.localStorage.getItem(cfg.storageKey);
-      if (!saved) {
-        var initial = createDefaultState();
-        window.localStorage.setItem(cfg.storageKey, JSON.stringify(initial));
-        return initial;
+      const stored = global.localStorage.getItem(CONFIG.storageKey);
+      if (!stored) {
+        const seed = createSeedData();
+        saveData(seed, false);
+        return seed;
       }
-      return normalizeState(JSON.parse(saved));
+      const parsed = JSON.parse(stored);
+      const validated = validateAndSanitizePayload(parsed);
+      if (!validated.ok) {
+        const seed = createSeedData();
+        saveData(seed, false);
+        return seed;
+      }
+      memoryCache = validated.data;
+      return validated.data;
     } catch (err) {
-      return createDefaultState();
+      return memoryCache;
     }
   }
 
-  function notify() {
-    var current = loadState();
-    listeners.forEach(function (fn) {
-      try {
-        fn(current);
-      } catch (err) {
-      }
-    });
-  }
-
-  function saveState(nextState) {
-    var normalized = normalizeState(nextState);
+  function saveData(data, emitEvent) {
+    const validated = validateAndSanitizePayload(data);
+    if (!validated.ok) {
+      return validated;
+    }
+    memoryCache = validated.data;
     try {
-      window.localStorage.setItem(cfg.storageKey, JSON.stringify(normalized));
+      global.localStorage.setItem(CONFIG.storageKey, JSON.stringify(validated.data));
     } catch (err) {
-      return { ok: false, error: "Penyimpanan lokal browser penuh atau tidak diizinkan." };
+      return { ok: false, error: 'Gagal menyimpan ke localStorage browser.' };
     }
-    notify();
-    return { ok: true, state: normalized };
+    if (emitEvent !== false) {
+      global.dispatchEvent(new CustomEvent('sba:data-updated'));
+    }
+    return { ok: true, data: validated.data };
   }
 
-  function subscribe(fn) {
-    if (typeof fn === "function") {
-      listeners.push(fn);
-    }
+  function resetData() {
+    const seed = createSeedData();
+    return saveData(seed, true);
   }
 
   function addLead(input) {
-    var state = loadState();
-    var newLead = {
-      id: generateId("lead"),
-      name: sanitizeText(input.name, 120),
-      phone: normalizePhone(input.phone),
-      service: sanitizeText(input.service, 80) || "Lainnya",
-      location: sanitizeText(input.location, 160),
-      needs: sanitizeText(input.needs, 1000),
-      status: cfg.leadStatuses.indexOf(input.status) >= 0 ? input.status : "Baru",
-      source: sanitizeText(input.source, 60) || "Form website",
-      isSample: false,
-      createdAt: new Date().toISOString()
+    const current = loadData();
+    const lead = {
+      id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      name: cleanText(input.name, 100),
+      phone: normalizePhoneTo62(input.phone),
+      service: cleanText(input.service, 80),
+      location: cleanText(input.location, 120),
+      notes: cleanText(input.notes, 1000),
+      status: CONFIG.allowedStatuses.indexOf(input.status) !== -1 ? input.status : 'Baru',
+      createdAt: new Date().toISOString(),
+      isSample: false
     };
-    state.leads.unshift(newLead);
-    var result = saveState(state);
-    return result.ok ? { ok: true, lead: newLead } : result;
+    current.leads.unshift(lead);
+    const result = saveData(current, true);
+    if (!result.ok) {
+      return result;
+    }
+    return { ok: true, lead: lead, data: result.data };
   }
 
   function updateLeadStatus(id, status) {
-    if (cfg.leadStatuses.indexOf(status) < 0) {
-      return { ok: false, error: "Status tidak dikenal." };
+    if (CONFIG.allowedStatuses.indexOf(status) === -1) {
+      return { ok: false, error: 'Status tidak valid.' };
     }
-    var state = loadState();
-    var found = false;
-    state.leads = state.leads.map(function (lead) {
-      if (lead.id === id) {
-        found = true;
-        return Object.assign({}, lead, { status: status });
-      }
-      return lead;
+    const current = loadData();
+    const target = current.leads.find(function (item) {
+      return item.id === id;
     });
-    if (!found) {
-      return { ok: false, error: "Data leads tidak ditemukan." };
+    if (!target) {
+      return { ok: false, error: 'Lead tidak ditemukan.' };
     }
-    return saveState(state);
+    target.status = status;
+    return saveData(current, true);
   }
 
   function deleteLead(id) {
-    var state = loadState();
-    var nextLeads = state.leads.filter(function (lead) {
-      return lead.id !== id;
+    const current = loadData();
+    current.leads = current.leads.filter(function (item) {
+      return item.id !== id;
     });
-    if (nextLeads.length === state.leads.length) {
-      return { ok: false, error: "Data leads tidak ditemukan." };
-    }
-    state.leads = nextLeads;
-    return saveState(state);
+    return saveData(current, true);
   }
 
-  function saveProject(input) {
-    var state = loadState();
-    var category = cfg.galleryCategories.indexOf(input.category) >= 0 ? input.category : "Sipil";
-    var cleanImg = sanitizeImageUrl(input.image);
-    var projectPayload = {
-      title: sanitizeText(input.title, 120),
-      category: category,
-      description: sanitizeText(input.description, 450),
-      scope: sanitizeText(input.scope, 240),
-      image: cleanImg,
-      imagePosition: safeImagePosition(input.imagePosition),
-      visible: input.visible !== false,
-      isSample: Boolean(input.isSample),
-      updatedAt: new Date().toISOString()
+  function upsertGalleryItem(input) {
+    const current = loadData();
+    const payload = {
+      id: cleanText(input.id, 60) || ('gal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+      title: cleanText(input.title, 100),
+      category: cleanText(input.category, 30),
+      summary: cleanText(input.summary, 320),
+      image: cleanText(input.image, 300),
+      cropClass: '',
+      visible: Boolean(input.visible),
+      isSample: false
     };
 
-    if (input.id) {
-      var updated = false;
-      state.projects = state.projects.map(function (p) {
-        if (p.id === input.id) {
-          updated = true;
-          return Object.assign({}, p, projectPayload, { id: p.id });
-        }
-        return p;
-      });
-      if (!updated) {
-        return { ok: false, error: "Proyek tidak ditemukan." };
-      }
+    const existingIndex = current.gallery.findIndex(function (item) {
+      return item.id === payload.id;
+    });
+
+    if (existingIndex !== -1) {
+      payload.cropClass = current.gallery[existingIndex].cropClass || '';
+      current.gallery[existingIndex] = payload;
     } else {
-      projectPayload.id = generateId("prj");
-      projectPayload.isSample = false;
-      state.projects.unshift(projectPayload);
+      current.gallery.unshift(payload);
     }
-    return saveState(state);
+
+    return saveData(current, true);
   }
 
-  function toggleProjectVisibility(id) {
-    var state = loadState();
-    var changed = false;
-    state.projects = state.projects.map(function (p) {
-      if (p.id === id) {
-        changed = true;
-        return Object.assign({}, p, {
-          visible: !p.visible,
-          updatedAt: new Date().toISOString()
-        });
-      }
-      return p;
+  function toggleGalleryVisibility(id) {
+    const current = loadData();
+    const target = current.gallery.find(function (item) {
+      return item.id === id;
     });
-    if (!changed) {
-      return { ok: false, error: "Proyek tidak ditemukan." };
+    if (!target) {
+      return { ok: false, error: 'Item galeri tidak ditemukan.' };
     }
-    return saveState(state);
+    target.visible = !target.visible;
+    return saveData(current, true);
   }
 
-  function deleteProject(id) {
-    var state = loadState();
-    var nextProjects = state.projects.filter(function (p) {
-      return p.id !== id;
+  function deleteGalleryItem(id) {
+    const current = loadData();
+    current.gallery = current.gallery.filter(function (item) {
+      return item.id !== id;
     });
-    if (nextProjects.length === state.projects.length) {
-      return { ok: false, error: "Proyek tidak ditemukan." };
-    }
-    state.projects = nextProjects;
-    return saveState(state);
+    return saveData(current, true);
   }
 
-  function saveSettings(input) {
-    var state = loadState();
-    var waRaw = String(input.whatsapp || "").replace(/\D/g, "");
-    if (waRaw && !isValidCompanyWa(waRaw)) {
-      return { ok: false, error: "Nomor WhatsApp harus berformat 628 diikuti 7 sampai 13 digit angka." };
-    }
-    var emailVal = sanitizeText(input.email, 120);
-    if (emailVal && !isValidEmail(emailVal)) {
-      return { ok: false, error: "Format email belum valid." };
-    }
-    state.settings = {
-      whatsapp: waRaw,
-      email: emailVal,
-      address: sanitizeText(input.address, 400),
-      hours: sanitizeText(input.hours, 120)
+  function updateSettings(input) {
+    const current = loadData();
+    current.settings = {
+      whatsapp: cleanText(input.whatsapp, 16).replace(/\D/g, ''),
+      email: cleanText(input.email, 120),
+      address: cleanText(input.address, 300),
+      hours: cleanText(input.hours, 120)
     };
-    return saveState(state);
+    return saveData(current, true);
   }
 
-  function resetDemoData() {
-    return saveState(createDefaultState());
+  function buildWhatsAppUrl(phoneNumber, message) {
+    const cleanNumber = normalizePhoneTo62(phoneNumber);
+    if (!/^628[0-9]{7,12}$/.test(cleanNumber)) {
+      return '';
+    }
+    const base = 'https://wa.me/' + cleanNumber;
+    if (!message) {
+      return base;
+    }
+    return base + '?text=' + encodeURIComponent(message);
   }
 
-  function exportPayload() {
-    var state = loadState();
-    return {
-      app: cfg.appName,
-      version: cfg.schemaVersion,
-      exportedAt: new Date().toISOString(),
-      settings: state.settings,
-      projects: state.projects,
-      leads: state.leads
-    };
+  function showToast(message) {
+    const region = document.getElementById('toast-region');
+    if (!region) {
+      return;
+    }
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    region.appendChild(toast);
+    global.setTimeout(function () {
+      toast.remove();
+    }, 3600);
   }
 
-  function validateImportPayload(raw) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return { valid: false, error: "Struktur JSON harus berupa objek utama." };
-    }
-    if (!Array.isArray(raw.projects) || !Array.isArray(raw.leads)) {
-      return { valid: false, error: "Berkas JSON wajib memiliki array projects dan leads." };
-    }
-    if (raw.settings !== undefined && (typeof raw.settings !== "object" || raw.settings === null || Array.isArray(raw.settings))) {
-      return { valid: false, error: "Bagian settings pada JSON tidak valid." };
-    }
-    if (raw.settings && raw.settings.whatsapp) {
-      var waClean = String(raw.settings.whatsapp).replace(/\D/g, "");
-      if (waClean && !isValidCompanyWa(waClean)) {
-        return { valid: false, error: "Nomor WhatsApp pada settings JSON tidak sesuai format 628xxxxxxxxxx." };
-      }
-    }
-    if (raw.settings && raw.settings.email && !isValidEmail(raw.settings.email)) {
-      return { valid: false, error: "Format email pada settings JSON tidak valid." };
-    }
-
-    for (var i = 0; i < raw.projects.length; i += 1) {
-      var proj = raw.projects[i];
-      if (!proj || typeof proj !== "object" || typeof proj.title !== "string" || !proj.title.trim()) {
-        return { valid: false, error: "Item proyek ke-" + (i + 1) + " harus memiliki title berupa teks." };
-      }
-      if (cfg.galleryCategories.indexOf(proj.category) < 0) {
-        return { valid: false, error: "Kategori proyek ke-" + (i + 1) + " harus Sipil, M&E, atau Renovasi." };
-      }
-    }
-
-    for (var j = 0; j < raw.leads.length; j += 1) {
-      var lead = raw.leads[j];
-      if (!lead || typeof lead !== "object" || typeof lead.name !== "string" || !lead.name.trim()) {
-        return { valid: false, error: "Item leads ke-" + (j + 1) + " harus memiliki name berupa teks." };
-      }
-      if (lead.status && cfg.leadStatuses.indexOf(lead.status) < 0) {
-        return { valid: false, error: "Status leads ke-" + (j + 1) + " tidak dikenal." };
-      }
-    }
-
-    var normalized = normalizeState(raw);
-    return {
-      valid: true,
-      data: normalized,
-      summary: {
-        projects: normalized.projects.length,
-        leads: normalized.leads.length
-      }
-    };
-  }
-
-  function getSession() {
-    try {
-      var raw = window.sessionStorage.getItem(cfg.sessionKey);
-      if (!raw) {
-        return null;
-      }
-      var parsed = JSON.parse(raw);
-      if (!parsed || !parsed.username) {
-        return null;
-      }
-      return parsed;
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function setSession(username) {
-    try {
-      window.sessionStorage.setItem(cfg.sessionKey, JSON.stringify({
-        username: username,
-        loggedInAt: new Date().toISOString()
-      }));
-    } catch (err) {
-    }
-  }
-
-  function clearSession() {
-    try {
-      window.sessionStorage.removeItem(cfg.sessionKey);
-    } catch (err) {
-    }
-  }
-
-  function sha256Fallback(ascii) {
-    function rightRotate(value, amount) {
-      return (value >>> amount) | (value << (32 - amount));
-    }
-    var mathPow = Math.pow;
-    var maxWord = mathPow(2, 32);
-    var lengthProperty = "length";
-    var i;
-    var j;
-    var result = "";
-    var words = [];
-    var utf8 = unescape(encodeURIComponent(ascii));
-    var asciiBitLength = utf8[lengthProperty] * 8;
-    var hash = [];
-    var k = [];
-    var primeCounter = 0;
-    var isComposite = {};
-
-    for (var candidate = 2; primeCounter < 64; candidate += 1) {
-      if (!isComposite[candidate]) {
-        for (i = 0; i < 313; i += candidate) {
-          isComposite[i] = candidate;
-        }
-        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-        k[primeCounter] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-        primeCounter += 1;
-      }
-    }
-
-    utf8 += "\x80";
-    while ((utf8[lengthProperty] % 64) - 56) {
-      utf8 += "\x00";
-    }
-    for (i = 0; i < utf8[lengthProperty]; i += 1) {
-      j = utf8.charCodeAt(i);
-      if (j >> 8) {
-        return "";
-      }
-      words[i >> 2] |= j << (((3 - i) % 4) * 8);
-    }
-    words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
-    words[words[lengthProperty]] = asciiBitLength;
-
-    for (j = 0; j < words[lengthProperty];) {
-      var w = words.slice(j, (j += 16));
-      var oldHash = hash;
-      hash = hash.slice(0, 8);
-
-      for (i = 0; i < 64; i += 1) {
-        var w15 = w[i - 15];
-        var w2 = w[i - 2];
-        var a = hash[0];
-        var e = hash[4];
-        var temp1 = hash[7]
-          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
-          + ((e & hash[5]) ^ (~e & hash[6]))
-          + k[i]
-          + (w[i] = i < 16 ? w[i] : (
-            w[i - 16]
-            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
-            + w[i - 7]
-            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
-          ) | 0);
-        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
-          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-
-        hash = [(temp1 + temp2) | 0].concat(hash);
-        hash[4] = (hash[4] + temp1) | 0;
-      }
-
-      for (i = 0; i < 8; i += 1) {
-        hash[i] = (hash[i] + oldHash[i]) | 0;
-      }
-    }
-
-    for (i = 0; i < 8; i += 1) {
-      for (j = 3; j + 1; j -= 1) {
-        var b = (hash[i] >> (j * 8)) & 255;
-        result += (b < 16 ? 0 : "") + b.toString(16);
-      }
-    }
-    return result;
-  }
-
-  function sha256Hex(text) {
-    if (window.crypto && window.crypto.subtle && typeof window.TextEncoder === "function") {
-      var data = new window.TextEncoder().encode(String(text || ""));
-      return window.crypto.subtle.digest("SHA-256", data).then(function (buffer) {
-        var bytes = Array.from(new Uint8Array(buffer));
-        return bytes.map(function (b) {
-          return b.toString(16).padStart(2, "0");
-        }).join("");
-      }).catch(function () {
-        return sha256Fallback(String(text || ""));
-      });
-    }
-    return Promise.resolve(sha256Fallback(String(text || "")));
-  }
-
-  window.SBAData = {
-    createDefaultState: createDefaultState,
-    loadState: loadState,
-    saveState: saveState,
-    subscribe: subscribe,
-    notify: notify,
+  global.SBA.Data = {
+    loadData: loadData,
+    saveData: saveData,
+    resetData: resetData,
+    validateAndSanitizePayload: validateAndSanitizePayload,
     addLead: addLead,
     updateLeadStatus: updateLeadStatus,
     deleteLead: deleteLead,
-    saveProject: saveProject,
-    toggleProjectVisibility: toggleProjectVisibility,
-    deleteProject: deleteProject,
-    saveSettings: saveSettings,
-    resetDemoData: resetDemoData,
-    exportPayload: exportPayload,
-    validateImportPayload: validateImportPayload,
-    getSession: getSession,
-    setSession: setSession,
-    clearSession: clearSession,
-    escapeHtml: escapeHtml,
-    sanitizeText: sanitizeText,
-    sanitizeImageUrl: sanitizeImageUrl,
-    normalizePhone: normalizePhone,
-    isValidCompanyWa: isValidCompanyWa,
-    isValidLeadPhone: isValidLeadPhone,
+    upsertGalleryItem: upsertGalleryItem,
+    toggleGalleryVisibility: toggleGalleryVisibility,
+    deleteGalleryItem: deleteGalleryItem,
+    updateSettings: updateSettings,
+    normalizePhoneTo62: normalizePhoneTo62,
+    isValidCompanyWhatsApp: isValidCompanyWhatsApp,
+    isValidClientPhone: isValidClientPhone,
     isValidEmail: isValidEmail,
-    formatPhoneDisplay: formatPhoneDisplay,
     buildWhatsAppUrl: buildWhatsAppUrl,
-    formatDateTimeId: formatDateTimeId,
-    statusClassName: statusClassName,
-    safeImagePosition: safeImagePosition,
-    sha256Hex: sha256Hex
+    showToast: showToast
   };
-})();
+})(window);

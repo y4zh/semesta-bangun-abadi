@@ -1,722 +1,832 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="C.V. Semesta Bangun Abadi: kontraktor sipil, mekanikal dan elektrikal (M&E), renovasi dan pemeliharaan gedung untuk seluruh Indonesia.">
-  <meta name="theme-color" content="#0b2239">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C.V. Semesta Bangun Abadi | Kontraktor Sipil, M&amp;E, dan Renovasi</title>
+  <meta name="description" content="C.V. Semesta Bangun Abadi melayani konstruksi sipil, mekanikal dan elektrikal, serta renovasi dan pemeliharaan di seluruh Indonesia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/admin.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
   <div id="public-shell" class="public-shell">
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a href="#beranda" class="brand" aria-label="C.V. Semesta Bangun Abadi, kembali ke atas">
-          <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="28" height="28" rx="4" fill="#0b2239"/>
-            <path d="M7 24V13L16 8L25 13V24H20V16H12V24H7Z" fill="#f4f4f2"/>
-            <rect x="13" y="18" width="6" height="6" fill="#a83d08"/>
-            <rect x="7" y="24" width="18" height="2" fill="#a83d08"/>
+        <a class="brand" href="#/" aria-label="Beranda C.V. Semesta Bangun Abadi">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M8 20V11L14 7L20 11V20" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"></path>
+            <path d="M14 7V20" stroke="#d9530f" stroke-width="2"></path>
+            <path d="M8 15H20" stroke="currentColor" stroke-width="1.5"></path>
           </svg>
-          <span class="brand-text">
-            <span class="brand-name">Semesta Bangun Abadi</span>
-            <span class="brand-legal">C.V. Kontraktor</span>
-          </span>
+          <span class="brand-name">C.V. Semesta Bangun Abadi</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Navigasi utama">
-          <a href="#tentang" class="nav-link">Tentang</a>
-          <a href="#layanan" class="nav-link">Layanan</a>
-          <a href="#alur-kerja" class="nav-link">Alur Kerja</a>
-          <a href="#galeri" class="nav-link">Galeri</a>
-          <a href="#kontak" class="nav-link">Kontak</a>
-          <button type="button" class="nav-link nav-link-btn" data-open-admin>Login Admin</button>
+          <a href="#tentang">Tentang</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#alur-kerja">Alur Kerja</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#kontak">Kontak</a>
         </nav>
 
         <div class="header-actions">
-          <a href="#kontak" class="btn btn-wa btn-sm header-wa-btn" data-wa-action>
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <button type="button" class="btn-text" id="open-login-btn">Login Admin</button>
+          <a class="btn btn-wa header-wa-btn" data-wa-cta href="#kontak">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
             </svg>
             <span>Konsultasi WhatsApp</span>
           </a>
-
-          <button type="button" class="btn btn-outline btn-sm menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">
-            <svg class="icon icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-            <svg class="icon icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18"/>
-              <line x1="18" y1="6" x2="6" y2="18"/>
-            </svg>
-            <span>Menu</span>
-          </button>
+          <button type="button" class="btn-menu" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
         </div>
       </div>
 
-      <div class="mobile-nav" id="mobile-nav" hidden>
-        <nav class="container mobile-nav-inner" aria-label="Navigasi seluler">
-          <a href="#tentang" class="mobile-nav-link">Tentang</a>
-          <a href="#layanan" class="mobile-nav-link">Layanan</a>
-          <a href="#alur-kerja" class="mobile-nav-link">Alur Kerja</a>
-          <a href="#galeri" class="mobile-nav-link">Galeri</a>
-          <a href="#kontak" class="mobile-nav-link">Kontak</a>
-          <button type="button" class="mobile-nav-link mobile-nav-btn" data-open-admin>Login Admin</button>
-          <a href="#kontak" class="btn btn-wa mobile-nav-wa" data-wa-action>
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span>Konsultasi WhatsApp</span>
-          </a>
-        </nav>
-      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#tentang">Tentang</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#alur-kerja">Alur Kerja</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#kontak">Kontak</a>
+          <div class="mobile-nav-actions">
+            <button type="button" class="btn btn-outline full-width" id="mobile-login-btn">Login Admin</button>
+            <a class="btn btn-wa full-width" data-wa-cta href="#kontak">Konsultasi WhatsApp</a>
+          </div>
+        </div>
+      </nav>
     </header>
 
-    <main id="main-content">
-      <section class="hero-section" id="beranda">
+    <main id="konten-utama">
+      <section class="hero-section">
         <div class="container hero-grid">
-          <div class="hero-content">
-            <h1 class="display-title">Bangunan yang kokoh, dikerjakan dengan teliti dan tepat waktu.</h1>
-            <p class="hero-subtitle">C.V. Semesta Bangun Abadi melayani pekerjaan konstruksi sipil, instalasi mekanikal dan elektrikal (M&amp;E), serta renovasi dan pemeliharaan gedung dengan spesifikasi dan rincian biaya yang jelas.</p>
+          <div class="hero-copy">
+            <h1 class="display-title">Bangunan yang kokoh, dikerjakan dengan teliti dan tepat waktu</h1>
+            <p class="hero-subtitle">Mitra kontraktor sipil, mekanikal dan elektrikal, serta renovasi dan pemeliharaan gedung untuk kebutuhan perorangan hingga proyek instansi di seluruh Indonesia.</p>
             <div class="hero-actions">
-              <a href="#kontak" class="btn btn-wa" data-wa-action>
-                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              <a class="btn btn-wa" data-wa-cta href="#kontak">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
                 <span>Konsultasi WhatsApp</span>
               </a>
-              <a href="#layanan" class="btn btn-outline">
-                <span>Lihat layanan</span>
-                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
+              <a class="btn btn-secondary" href="#layanan">Lihat Layanan</a>
             </div>
-            <dl class="hero-facts">
-              <div class="hero-fact">
-                <dt>Area layanan</dt>
-                <dd>Melayani seluruh Indonesia</dd>
-              </div>
-              <div class="hero-fact">
-                <dt>Cakupan klien</dt>
-                <dd>Proyek perorangan hingga pemerintah</dd>
-              </div>
-              <div class="hero-fact">
-                <dt>Transparansi biaya</dt>
-                <dd>RAB dijelaskan per pekerjaan</dd>
-              </div>
-            </dl>
+            <ul class="hero-facts" aria-label="Fakta utama layanan">
+              <li>Melayani seluruh Indonesia</li>
+              <li>Proyek perorangan hingga pemerintah</li>
+              <li>RAB dijelaskan per pekerjaan</li>
+            </ul>
           </div>
 
-          <figure class="hero-media">
-            <div class="media-frame hero-media-frame" data-image-slot="assets/img/hero.webp" data-image-label="Ilustrasi hero konstruksi gedung dua lantai">
-              <img src="assets/img/hero.webp" width="1100" height="825" alt="Ilustrasi editorial gedung dua lantai sedang dibangun dengan crane mengangkat balok baja, perancah, pekerja berhelm keselamatan oranye, tumpukan bata, semen, dan pohon tropis" fetchpriority="high" decoding="async">
+          <figure class="hero-visual">
+            <div class="media-frame media-frame-hero" data-fallback-label="Ilustrasi konstruksi bangunan dua lantai">
+              <img src="assets/img/hero-konstruksi.webp" alt="Ilustrasi pengerjaan konstruksi gedung dua lantai dengan crane baja, perancah, dan pekerja berhelm keselamatan oranye" width="1100" height="825" loading="eager">
             </div>
-            <figcaption class="media-caption">Ilustrasi pekerjaan konstruksi bangunan, bukan foto proyek.</figcaption>
+            <figcaption class="media-caption">Ilustrasi ruang lingkup pekerjaan konstruksi sipil dan struktur.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="section clients-section" id="klien" aria-labelledby="klien-heading">
+      <section class="section section-border" id="segmen-klien" aria-labelledby="judul-segmen">
         <div class="container">
-          <div class="section-head compact-head">
-            <h2 id="klien-heading">Jenis klien yang kami layani</h2>
-            <p class="section-lead">Ruang lingkup kerja dan administrasi menyesuaikan kebutuhan proyek perorangan, usaha, maupun pengadaan institusi.</p>
+          <div class="section-header">
+            <h2 id="judul-segmen">Segmen klien yang kami layani</h2>
+            <p>Struktur kerja dan administrasi kami siap menyesuaikan skala pekerjaan dari rumah tinggal hingga proyek kelembagaan.</p>
           </div>
-          <div class="clients-grid" id="clients-grid"></div>
+          <div class="client-grid">
+            <article class="client-item">
+              <h3>Pemilik proyek perorangan</h3>
+              <p>Pembangunan rumah tinggal, renovasi struktur, perbaikan atap, serta pembaruan instalasi listrik dan pipa air.</p>
+            </article>
+            <article class="client-item">
+              <h3>Pengembang dan pelaku bisnis</h3>
+              <p>Pembangunan gudang, ruko, ruang usaha, kantor operasional, serta perawatan berkala fasilitas komersial.</p>
+            </article>
+            <article class="client-item">
+              <h3>Instansi pemerintah dan BUMN</h3>
+              <p>Pelaksanaan proyek gedung, utilitas mekanikal elektrikal, dan pemeliharaan aset sesuai dokumen spesifikasi dan K3.</p>
+            </article>
+            <article class="client-item">
+              <h3>Pelaku konstruksi lain</h3>
+              <p>Kemitraan sebagai subkontraktor spesialis pekerjaan sipil, panel kelistrikan, tata udara, maupun finishing lapangan.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section about-section" id="tentang" aria-labelledby="tentang-heading">
-        <div class="container">
-          <div class="about-layout">
-            <div class="about-primary">
-              <h2 id="tentang-heading">Tentang C.V. Semesta Bangun Abadi</h2>
-              <p class="prose">Kami adalah badan usaha kontraktor yang berfokus pada konstruksi sipil, instalasi mekanikal dan elektrikal (M&amp;E), serta pekerjaan renovasi dan pemeliharaan bangunan untuk area layanan di seluruh Indonesia.</p>
-              <p class="prose">Setiap pekerjaan disusun berdasarkan gambar kerja, spesifikasi teknis, jadwal pelaksanaan yang realistis, serta rencana anggaran biaya (RAB) yang dirinci per item agar klien mengetahui alokasi dana sejak awal.</p>
+      <section class="section section-border" id="tentang" aria-labelledby="judul-tentang">
+        <div class="container about-grid">
+          <div class="about-lead">
+            <h2 id="judul-tentang">Tentang C.V. Semesta Bangun Abadi</h2>
+            <p>C.V. Semesta Bangun Abadi adalah perusahaan kontraktor yang bergerak di bidang konstruksi sipil, mekanikal dan elektrikal (M&amp;E), serta renovasi dan pemeliharaan bangunan dengan cakupan layanan seluruh Indonesia.</p>
+            <div class="vision-box">
+              <h3>Visi perusahaan</h3>
+              <p>Menjadi mitra konstruksi yang dipercaya karena hasil kerja yang kuat, aman, dan jujur dalam setiap proyek.</p>
+            </div>
+          </div>
 
-              <div class="vision-box">
-                <h3 class="vision-title">Visi</h3>
-                <p class="vision-text">Menjadi mitra konstruksi yang dipercaya karena hasil kerja yang kuat, aman, dan jujur dalam setiap proyek.</p>
+          <div class="about-details">
+            <div class="about-block">
+              <h3>Misi kerja</h3>
+              <ul class="clean-list">
+                <li>Menjaga mutu pekerjaan sesuai gambar kerja dan spesifikasi teknis yang disepakati.</li>
+                <li>Menerapkan standar Keselamatan dan Kesehatan Kerja (K3) secara disiplin di setiap lokasi proyek.</li>
+                <li>Menyelesaikan serah terima pekerjaan tepat waktu sesuai jadwal dan rincian biaya.</li>
+                <li>Membangun komunikasi terbuka dan laporan progres yang jelas bersama klien.</li>
+              </ul>
+            </div>
+
+            <div class="about-block">
+              <h3>Nilai perusahaan</h3>
+              <dl class="values-grid">
+                <div class="value-item">
+                  <dt>Mutu Terukur</dt>
+                  <dd>Material, dimensi struktur, dan hasil akhir diperiksa mengikuti acuan teknis tertulis.</dd>
+                </div>
+                <div class="value-item">
+                  <dt>Keselamatan Kerja</dt>
+                  <dd>Peralatan pelindung diri dan tata tertib K3 berlaku wajib di seluruh area kerja.</dd>
+                </div>
+                <div class="value-item">
+                  <dt>Tepat Waktu</dt>
+                  <dd>Tahapan pekerjaan disusun terukur agar serah terima berjalan sesuai rencana.</dd>
+                </div>
+                <div class="value-item">
+                  <dt>Biaya Transparan</dt>
+                  <dd>Rencana Anggaran Biaya (RAB) dirinci per item pekerjaan sebelum pelaksanaan dimulai.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-border" id="layanan" aria-labelledby="judul-layanan">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="judul-layanan">Bidang layanan dan rincian pekerjaan</h2>
+            <p>Pilih kategori layanan untuk melihat cakupan teknis pekerjaan yang kami tangani di lapangan.</p>
+          </div>
+
+          <div class="accordion" id="services-accordion">
+            <div class="accordion-item">
+              <h3>
+                <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-sipil" id="btn-sipil">
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Jasa Konstruksi Sipil</span>
+                    <span class="accordion-summary">Pekerjaan struktur utama, pondasi, dinding, dan bangunan baru</span>
+                  </span>
+                  <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </h3>
+              <div id="panel-sipil" class="accordion-panel" role="region" aria-labelledby="btn-sipil">
+                <div class="accordion-body">
+                  <ul class="service-spec-list">
+                    <li>Pekerjaan persiapan lahan, pengukuran bouwplank, galian tanah, dan pemadatan struktur dasar.</li>
+                    <li>Pembuatan pondasi batu kali, footplate, sloof, kolom, balok, serta pengecoran pelat lantai beton bertulang.</li>
+                    <li>Pembangunan struktur baja untuk gudang, bengkel, dan area produksi skala menengah hingga besar.</li>
+                    <li>Pasangan dinding bata ringan atau bata merah, plesteran, acian, rangka atap, serta saluran drainase tapak.</li>
+                    <li>Pekerjaan perkerasan halaman, lantai kerja beton (floor hardener), dan pagar keliling area bangunan.</li>
+                  </ul>
+                </div>
               </div>
             </div>
 
-            <div class="about-secondary">
-              <div class="about-block">
-                <h3>Misi</h3>
-                <ul class="mission-list" id="mission-list"></ul>
+            <div class="accordion-item">
+              <h3>
+                <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-me" id="btn-me">
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Mechanical &amp; Electrical (M&amp;E)</span>
+                    <span class="accordion-summary">Instalasi kelistrikan, panel daya, tata udara, dan sistem perpipaan</span>
+                  </span>
+                  <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </h3>
+              <div id="panel-me" class="accordion-panel" role="region" aria-labelledby="btn-me" hidden>
+                <div class="accordion-body">
+                  <ul class="service-spec-list">
+                    <li>Perakitan dan pemasangan panel distribusi utama (MDP), sub-panel (SDP), serta sistem pentanahan (grounding).</li>
+                    <li>Instalasi jaringan kabel daya, penerangan gedung, stop kontak industri, dan penangkal petir.</li>
+                    <li>Pemasangan sistem tata udara (AC split, cassette, ducting) serta ventilasi exhaust ruang kerja dan gudang.</li>
+                    <li>Instalasi perpipaan air bersih, pompa dorong, tandon, saluran air kotor, dan pemipaan hidran dasar.</li>
+                    <li>Pengujian beban, pengukuran tahanan isolasi (megger test), dan perapian jalur kabel tray maupun konduit.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3>
+                <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-renovasi" id="btn-renovasi">
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Renovasi &amp; Pemeliharaan</span>
+                    <span class="accordion-summary">Perbaikan menyeluruh, ubah tata ruang, fasad, dan perawatan rutin gedung</span>
+                  </span>
+                  <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </h3>
+              <div id="panel-renovasi" class="accordion-panel" role="region" aria-labelledby="btn-renovasi" hidden>
+                <div class="accordion-body">
+                  <ul class="service-spec-list">
+                    <li>Renovasi rumah tinggal, ruko, dan ruang kantor meliputi pembongkaran, partisi ruangan, serta perkuatan struktur.</li>
+                    <li>Perbaikan kebocoran atap, penggantian genteng atau rangka baja ringan, dan aplikasi waterproofing dak beton.</li>
+                    <li>Pengecatan ulang interior dan eksterior fasad menggunakan perancah sesuai prosedur K3 ketinggian.</li>
+                    <li>Penggantian keramik, plafon gypsum, kusen pintu jendela, serta perbaikan sanitair kamar mandi.</li>
+                    <li>Program pemeliharaan berkala gedung perkantoran mencakup perbaikan minor sipil, lampu, dan utilitas harian.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-border" id="alur-kerja" aria-labelledby="judul-alur">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="judul-alur">Alur kerja proyek</h2>
+            <p>Enam tahapan berurutan yang jelas mulai dari diskusi awal hingga serah terima dokumen dan kunci.</p>
+          </div>
+
+          <ol class="workflow-grid">
+            <li class="workflow-step">
+              <span class="step-number">1</span>
+              <h3>Konsultasi</h3>
+              <p>Membahas kebutuhan fungsi bangunan, lokasi proyek, perkiraan jadwal, dan lingkup pekerjaan awal.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-number">2</span>
+              <h3>Survei Lokasi</h3>
+              <p>Pengecekan kondisi eksisting lahan atau gedung, pengukuran dimensi, akses material, dan potensi kendala lapangan.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-number">3</span>
+              <h3>Penawaran dan RAB</h3>
+              <p>Penyusunan Rencana Anggaran Biaya terinci per item pekerjaan beserta spesifikasi material dan estimasi waktu.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-number">4</span>
+              <h3>Kontrak</h3>
+              <p>Penandatanganan kesepakatan kerja yang memuat jadwal pelaksanaan, termin pembayaran, dan ketentuan garansi.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-number">5</span>
+              <h3>Pelaksanaan</h3>
+              <p>Pengerjaan lapangan dengan pengawasan mutu teknis, penerapan K3, serta laporan perkembangan berkala kepada klien.</p>
+            </li>
+            <li class="workflow-step">
+              <span class="step-number">6</span>
+              <h3>Serah Terima</h3>
+              <p>Pemeriksaan bersama (opname akhir), penyelesaian daftar perbaikan minor bila ada, dan berita acara serah terima.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-border" id="galeri" aria-labelledby="judul-galeri">
+        <div class="container">
+          <div class="gallery-head">
+            <div class="section-header">
+              <h2 id="judul-galeri">Galeri jenis pekerjaan</h2>
+              <p>Gambaran kategori pekerjaan yang kami tangani pada bidang sipil, M&amp;E, serta renovasi dan pemeliharaan.</p>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter kategori galeri" id="gallery-filters">
+              <button type="button" class="filter-btn is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-btn" data-filter="Sipil" aria-pressed="false">Sipil</button>
+              <button type="button" class="filter-btn" data-filter="M&E" aria-pressed="false">M&amp;E</button>
+              <button type="button" class="filter-btn" data-filter="Renovasi" aria-pressed="false">Renovasi</button>
+            </div>
+          </div>
+
+          <div class="disclosure-note" role="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p>Keterangan: Seluruh visual pada bagian ini merupakan ilustrasi jenis pekerjaan, bukan foto dokumentasi proyek aktual.</p>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section section-border" id="kontak" aria-labelledby="judul-kontak">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <h2 id="judul-kontak">Kontak dan informasi operasional</h2>
+            <p>Kirimkan rincian kebutuhan konstruksi atau renovasi melalui formulir konsultasi. Informasi kontak perusahaan berikut ditarik secara langsung dari pengaturan admin.</p>
+
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>Area layanan</dt>
+                <dd>Seluruh Indonesia</dd>
+              </div>
+              <div class="info-row">
+                <dt>Jenis klien</dt>
+                <dd>Perorangan, pengembang dan bisnis, instansi pemerintah dan BUMN, serta subkontraktor</dd>
+              </div>
+              <div class="info-row">
+                <dt>Bidang usaha</dt>
+                <dd>Kontraktor Sipil, Mekanikal &amp; Elektrikal (M&amp;E), Renovasi &amp; Pemeliharaan</dd>
+              </div>
+              <div class="info-row">
+                <dt>WhatsApp</dt>
+                <dd id="public-whatsapp" class="is-empty">Belum diatur di Dashboard Admin</dd>
+              </div>
+              <div class="info-row">
+                <dt>Email</dt>
+                <dd id="public-email" class="is-empty">Belum diatur di Dashboard Admin</dd>
+              </div>
+              <div class="info-row">
+                <dt>Alamat kantor</dt>
+                <dd id="public-address" class="is-empty">Belum diatur di Dashboard Admin</dd>
+              </div>
+              <div class="info-row">
+                <dt>Jam operasional</dt>
+                <dd id="public-hours" class="is-empty">Belum diatur di Dashboard Admin</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact-form-panel">
+            <h3>Formulir konsultasi proyek</h3>
+            <p class="form-intro">Data permintaan akan tersimpan sebagai daftar leads. Jika nomor WhatsApp perusahaan sudah dikonfigurasi, percakapan akan terbuka otomatis dengan pesan terstruktur.</p>
+
+            <form id="consultation-form" class="stacked-form" novalidate>
+              <div class="form-field">
+                <label for="lead-name">Nama lengkap</label>
+                <input type="text" id="lead-name" name="name" autocomplete="name" required maxlength="100" placeholder="Contoh: Budi Santoso">
               </div>
 
-              <div class="about-block">
-                <h3>Nilai perusahaan</h3>
-                <dl class="values-grid" id="values-grid"></dl>
+              <div class="form-field">
+                <label for="lead-phone">Nomor WhatsApp</label>
+                <input type="tel" id="lead-phone" name="phone" autocomplete="tel" required maxlength="20" placeholder="Contoh: 081234567890 atau 6281234567890">
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section services-section" id="layanan" aria-labelledby="layanan-heading">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="layanan-heading">Bidang layanan dan cakupan pekerjaan</h2>
-            <p class="section-lead">Pilih tiap bidang untuk membuka daftar pekerjaan teknis yang dapat ditangani sesuai gambar dan spesifikasi proyek.</p>
-          </div>
-          <div class="accordion-list" id="services-accordion"></div>
-        </div>
-      </section>
-
-      <section class="section workflow-section" id="alur-kerja" aria-labelledby="alur-heading">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="alur-heading">Alur kerja enam tahap</h2>
-            <p class="section-lead">Urutan kerja dari pembicaraan awal sampai serah terima agar keputusan, biaya, dan jadwal terdokumentasi dengan rapi.</p>
-          </div>
-          <ol class="workflow-grid" id="workflow-grid"></ol>
-        </div>
-      </section>
-
-      <section class="section gallery-section" id="galeri" aria-labelledby="galeri-heading">
-        <div class="container">
-          <div class="gallery-top">
-            <div class="section-head gallery-head">
-              <h2 id="galeri-heading">Galeri jenis pekerjaan</h2>
-              <p class="section-lead">Seluruh gambar pada bagian ini adalah ilustrasi jenis pekerjaan, bukan foto proyek yang pernah dikerjakan.</p>
-            </div>
-            <div class="filter-bar" role="group" aria-label="Filter kategori jenis pekerjaan" id="gallery-filters"></div>
-          </div>
-          <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="kontak" aria-labelledby="kontak-heading">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="kontak-heading">Informasi kontak dan permintaan konsultasi</h2>
-            <p class="section-lead">Sampaikan jenis pekerjaan, lokasi proyek, dan kebutuhan Anda. Data akan tercatat pada daftar leads dashboard dan diarahkan ke WhatsApp perusahaan apabila nomor sudah dikonfigurasi.</p>
-          </div>
-
-          <div class="contact-layout">
-            <aside class="contact-info-panel" aria-label="Informasi perusahaan">
-              <h3>Data perusahaan</h3>
-              <dl class="info-list" id="company-info-list"></dl>
-              <div class="contact-wa-note" id="contact-wa-note" hidden></div>
-            </aside>
-
-            <div class="contact-form-panel">
-              <h3>Formulir konsultasi proyek</h3>
-              <div id="wa-inline-notice" class="notice notice-info" role="status" aria-live="polite" hidden></div>
-
-              <form id="contact-form" class="form-stack" novalidate>
-                <div class="form-row-two">
-                  <div class="field">
-                    <label for="cf-name">Nama lengkap <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="text" id="cf-name" name="name" autocomplete="name" required aria-describedby="cf-name-err">
-                    <p class="field-error" id="cf-name-err" role="alert" hidden></p>
-                  </div>
-
-                  <div class="field">
-                    <label for="cf-phone">Nomor WhatsApp <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="tel" id="cf-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required aria-describedby="cf-phone-hint cf-phone-err">
-                    <p class="field-hint" id="cf-phone-hint">Gunakan angka saja, format 08 atau 628.</p>
-                    <p class="field-error" id="cf-phone-err" role="alert" hidden></p>
-                  </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="lead-service">Jenis pekerjaan</label>
+                  <select id="lead-service" name="service" required>
+                    <option value="">Pilih jenis pekerjaan</option>
+                    <option value="Konstruksi Sipil">Konstruksi Sipil</option>
+                    <option value="Mechanical & Electrical (M&E)">Mechanical &amp; Electrical (M&amp;E)</option>
+                    <option value="Renovasi & Pemeliharaan">Renovasi &amp; Pemeliharaan</option>
+                    <option value="Konsultasi & Survei Umum">Konsultasi &amp; Survei Umum</option>
+                  </select>
                 </div>
 
-                <div class="form-row-two">
-                  <div class="field">
-                    <label for="cf-service">Jenis pekerjaan <span class="req-mark" aria-hidden="true">*</span></label>
-                    <select id="cf-service" name="service" required aria-describedby="cf-service-err">
-                      <option value="">Pilih jenis pekerjaan</option>
-                      <option value="Konstruksi Sipil">Konstruksi Sipil</option>
-                      <option value="Mechanical &amp; Electrical">Mechanical &amp; Electrical</option>
-                      <option value="Renovasi &amp; Pemeliharaan">Renovasi &amp; Pemeliharaan</option>
-                      <option value="Lainnya">Lainnya</option>
-                    </select>
-                    <p class="field-error" id="cf-service-err" role="alert" hidden></p>
-                  </div>
-
-                  <div class="field">
-                    <label for="cf-location">Lokasi proyek <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="text" id="cf-location" name="location" placeholder="Kota atau kabupaten dan provinsi" required aria-describedby="cf-location-err">
-                    <p class="field-error" id="cf-location-err" role="alert" hidden></p>
-                  </div>
+                <div class="form-field">
+                  <label for="lead-location">Lokasi proyek</label>
+                  <input type="text" id="lead-location" name="location" required maxlength="120" placeholder="Kota atau kabupaten">
                 </div>
+              </div>
 
-                <div class="field">
-                  <label for="cf-needs">Kebutuhan proyek <span class="req-mark" aria-hidden="true">*</span></label>
-                  <textarea id="cf-needs" name="needs" rows="4" placeholder="Jelaskan perkiraan luas, kondisi lahan atau bangunan, serta target waktu mulai" required aria-describedby="cf-needs-err"></textarea>
-                  <p class="field-error" id="cf-needs-err" role="alert" hidden></p>
-                </div>
+              <div class="form-field">
+                <label for="lead-notes">Rincian kebutuhan</label>
+                <textarea id="lead-notes" name="notes" rows="4" required maxlength="1000" placeholder="Jelaskan perkiraan luas, kondisi bangunan, dan target waktu pekerjaan"></textarea>
+              </div>
 
-                <div class="form-actions">
-                  <button type="submit" class="btn btn-wa btn-lg">
-                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                    </svg>
-                    <span>Kirim permintaan konsultasi</span>
-                  </button>
-                </div>
-              </form>
+              <div id="consultation-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
 
-              <div id="contact-result" class="notice contact-result" role="status" aria-live="polite" hidden></div>
-            </div>
+              <button type="submit" class="btn btn-wa full-width">Kirim Permintaan Konsultasi</button>
+            </form>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-row">
-            <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="2" y="2" width="28" height="28" rx="4" fill="#173a5c"/>
-              <path d="M7 24V13L16 8L25 13V24H20V16H12V24H7Z" fill="#f4f4f2"/>
-              <rect x="13" y="18" width="6" height="6" fill="#f08a54"/>
-              <rect x="7" y="24" width="18" height="2" fill="#f08a54"/>
-            </svg>
-            <span class="footer-company">C.V. Semesta Bangun Abadi</span>
-          </div>
-          <p class="footer-desc">Kontraktor pekerjaan sipil, mekanikal dan elektrikal (M&amp;E), serta renovasi dan pemeliharaan gedung dengan area layanan seluruh Indonesia.</p>
+      <div class="container footer-inner">
+        <p>&copy; <span id="copyright-year">2026</span> C.V. Semesta Bangun Abadi. Kontraktor Sipil, M&amp;E, Renovasi dan Pemeliharaan.</p>
+        <div class="footer-links">
+          <a href="#tentang">Tentang</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#kontak">Kontak</a>
         </div>
-
-        <nav class="footer-col" aria-label="Tautan navigasi footer">
-          <h3 class="footer-heading">Navigasi</h3>
-          <ul class="footer-links">
-            <li><a href="#tentang">Tentang</a></li>
-            <li><a href="#layanan">Layanan</a></li>
-            <li><a href="#alur-kerja">Alur Kerja</a></li>
-            <li><a href="#galeri">Galeri</a></li>
-            <li><a href="#kontak">Kontak</a></li>
-            <li><button type="button" class="footer-link-btn" data-open-admin>Login Admin</button></li>
-          </ul>
-        </nav>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Kontak perusahaan</h3>
-          <ul class="footer-contact-list" id="footer-contact-list"></ul>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <p>&copy; 2026 C.V. Semesta Bangun Abadi. Hak cipta dilindungi.</p>
-        <p>Gambar pada situs ini adalah ilustrasi jenis pekerjaan, bukan foto proyek.</p>
       </div>
     </footer>
 
-    <a href="#kontak" class="floating-wa" data-wa-action aria-label="Konsultasi WhatsApp">
-      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    <a class="floating-wa" id="floating-wa" data-wa-cta href="#kontak" aria-label="Konsultasi via WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
       </svg>
       <span>WhatsApp</span>
     </a>
   </div>
 
-  <section id="admin-root" class="admin-root" aria-label="Panel admin demo" hidden>
-    <div id="admin-login-view" class="admin-login-wrap" hidden>
-      <div class="login-card">
-        <div class="login-brand">
-          <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="28" height="28" rx="4" fill="#0b2239"/>
-            <path d="M7 24V13L16 8L25 13V24H20V16H12V24H7Z" fill="#f4f4f2"/>
-            <rect x="13" y="18" width="6" height="6" fill="#a83d08"/>
-            <rect x="7" y="24" width="18" height="2" fill="#a83d08"/>
-          </svg>
-          <div>
-            <p class="login-company">C.V. Semesta Bangun Abadi</p>
-            <h1 class="login-title" id="admin-login-heading" tabindex="-1">Masuk Dashboard Admin</h1>
-          </div>
+  <div id="admin-shell" class="admin-shell" hidden>
+    <div class="demo-banner" role="alert">
+      <div class="admin-banner-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <p><strong>Mode Dashboard Demo:</strong> Seluruh perubahan data kontak, galeri, dan leads hanya tersimpan di browser lokal (localStorage). Penggunaan produksi membutuhkan server dan basis data backend.</p>
+      </div>
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="Menu Dashboard Admin">
+        <div class="admin-brand">
+          <span class="admin-brand-title">C.V. Semesta Bangun Abadi</span>
+          <span class="admin-brand-sub">Panel Admin Demo</span>
         </div>
 
-        <p class="login-note">Panel ini berjalan dalam mode demo di browser Anda. Data disimpan lokal tanpa server atau autentikasi produksi.</p>
-
-        <div id="login-error" class="notice notice-danger" role="alert" hidden></div>
-
-        <form id="admin-login-form" class="form-stack" autocomplete="off" novalidate>
-          <div class="field">
-            <label for="login-username">Username</label>
-            <input type="text" id="login-username" name="username" autocomplete="username" required>
-          </div>
-          <div class="field">
-            <label for="login-password">Password</label>
-            <div class="password-wrap">
-              <input type="password" id="login-password" name="password" autocomplete="current-password" required>
-              <button type="button" class="password-toggle" id="password-toggle" aria-pressed="false" aria-label="Tampilkan password">Lihat</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">Masuk</button>
-        </form>
-
-        <div class="login-footer">
-          <button type="button" class="btn btn-ghost" data-close-admin>
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"/>
-              <polyline points="12 19 5 12 12 5"/>
+        <nav class="admin-nav" role="tablist" aria-label="Navigasi panel admin">
+          <button type="button" class="admin-nav-btn is-active" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-admin-tab="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
-            <span>Kembali ke website</span>
+            <span>Ringkasan</span>
           </button>
-        </div>
-      </div>
-    </div>
 
-    <div id="admin-dashboard-view" class="admin-shell" hidden>
-      <div class="demo-banner" role="region" aria-label="Pemberitahuan mode demo">
-        <div class="demo-banner-inner">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-          <p><strong>Mode demo lokal:</strong> Data hanya tersimpan di browser ini, bukan di server. Akun dummy bukan pengaman beneran. Untuk pemakaian perusahaan sungguhan, gunakan backend dan login sisi server.</p>
-        </div>
-      </div>
-
-      <div class="admin-frame">
-        <aside class="admin-sidebar" aria-label="Menu dashboard admin">
-          <div class="admin-sidebar-brand">
-            <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="2" y="2" width="28" height="28" rx="4" fill="#0b2239"/>
-              <path d="M7 24V13L16 8L25 13V24H20V16H12V24H7Z" fill="#f4f4f2"/>
-              <rect x="13" y="18" width="6" height="6" fill="#a83d08"/>
-              <rect x="7" y="24" width="18" height="2" fill="#a83d08"/>
+          <button type="button" class="admin-nav-btn" role="tab" id="tab-leads" aria-selected="false" aria-controls="panel-leads" data-admin-tab="leads">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
             </svg>
-            <div class="admin-brand-meta">
-              <span class="admin-brand-name">Semesta Admin</span>
-              <span class="admin-brand-sub" id="admin-user-label">Demo</span>
-            </div>
+            <span>Manajemen Leads</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" data-admin-tab="gallery">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Galeri Proyek</span>
+          </button>
+
+          <button type="button" class="admin-nav-btn" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" data-admin-tab="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Pengaturan &amp; Data</span>
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <a href="#/" class="btn btn-outline full-width" id="view-public-btn">Lihat Halaman Publik</a>
+          <button type="button" class="btn btn-danger-outline full-width" id="admin-logout-btn">Keluar Sesi</button>
+        </div>
+      </aside>
+
+      <main class="admin-main" id="admin-main">
+        <section id="panel-overview" class="admin-panel" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="admin-panel-head">
+            <h1>Ringkasan operasional</h1>
+            <p>Pantau permintaan konsultasi masuk dan status konten galeri pada browser ini.</p>
           </div>
 
-          <div class="admin-tabs" role="tablist" aria-label="Bagian dashboard">
-            <button type="button" class="admin-tab" role="tab" id="tab-btn-summary" aria-selected="true" aria-controls="panel-summary" data-admin-tab="summary">
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7"/>
-                <rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/>
-                <rect x="3" y="14" width="7" height="7"/>
-              </svg>
-              <span>Ringkasan</span>
-            </button>
-            <button type="button" class="admin-tab" role="tab" id="tab-btn-leads" aria-selected="false" aria-controls="panel-leads" data-admin-tab="leads">
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-              <span>Leads</span>
-            </button>
-            <button type="button" class="admin-tab" role="tab" id="tab-btn-projects" aria-selected="false" aria-controls="panel-projects" data-admin-tab="projects">
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <circle cx="8.5" cy="8.5" r="1.5"/>
-                <polyline points="21 15 16 10 5 21"/>
-              </svg>
-              <span>Galeri Proyek</span>
-            </button>
-            <button type="button" class="admin-tab" role="tab" id="tab-btn-settings" aria-selected="false" aria-controls="panel-settings" data-admin-tab="settings">
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-              <span>Pengaturan</span>
-            </button>
-            <button type="button" class="admin-tab" role="tab" id="tab-btn-backup" aria-selected="false" aria-controls="panel-backup" data-admin-tab="backup">
-              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>Data &amp; Cadangan</span>
-            </button>
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span class="metric-label">Total leads</span>
+              <strong class="metric-value" id="metric-total-leads">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Leads baru</span>
+              <strong class="metric-value" id="metric-new-leads">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Leads sedang berjalan</span>
+              <strong class="metric-value" id="metric-active-leads">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Proyek tampil di galeri</span>
+              <strong class="metric-value" id="metric-visible-gallery">0</strong>
+            </article>
           </div>
 
-          <div class="admin-sidebar-footer">
-            <button type="button" class="btn btn-outline btn-sm btn-block" data-close-admin>Lihat website</button>
-            <button type="button" class="btn btn-ghost btn-sm btn-block" id="admin-logout-btn">Keluar</button>
-          </div>
-        </aside>
+          <div class="overview-split">
+            <section class="admin-card" aria-labelledby="chart-title">
+              <h2 id="chart-title">Distribusi leads berdasarkan status</h2>
+              <div id="status-bar-chart" class="bar-chart"></div>
+            </section>
 
-        <main class="admin-main" id="admin-main-content">
-          <header class="admin-topbar">
+            <section class="admin-card" aria-labelledby="recent-title">
+              <div class="card-head-row">
+                <h2 id="recent-title">Leads terbaru</h2>
+                <button type="button" class="btn-text" id="goto-leads-btn">Lihat semua</button>
+              </div>
+              <div id="recent-leads-list" class="recent-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="panel-leads" class="admin-panel" role="tabpanel" aria-labelledby="tab-leads" hidden>
+          <div class="admin-panel-head admin-head-row">
             <div>
-              <h1 class="admin-page-title" id="admin-page-title" tabindex="-1">Ringkasan</h1>
-              <p class="admin-page-sub" id="admin-page-sub">Statistik dihitung langsung dari data browser ini.</p>
+              <h1>Manajemen leads</h1>
+              <p>Kelola permintaan konsultasi dari halaman publik atau tambahkan pencatatan manual.</p>
             </div>
-            <div class="admin-topbar-actions">
-              <button type="button" class="btn btn-outline btn-sm" data-close-admin>Lihat website</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn-top">Keluar</button>
-            </div>
-          </header>
+            <button type="button" class="btn btn-primary" id="open-add-lead-btn">Tambah Lead</button>
+          </div>
 
-          <div id="admin-feedback" class="notice notice-success admin-feedback" role="status" aria-live="polite" hidden></div>
-
-          <section class="admin-panel" role="tabpanel" id="panel-summary" aria-labelledby="tab-btn-summary">
-            <div class="kpi-grid" id="kpi-grid"></div>
-            <div class="summary-split">
-              <div class="admin-card">
-                <div class="admin-card-head">
-                  <h2>Jumlah leads per status</h2>
-                  <span class="meta-text" id="chart-total-label"></span>
-                </div>
-                <div class="bar-chart" id="leads-bar-chart" role="img" aria-label="Grafik batang jumlah leads per status"></div>
-              </div>
-              <div class="admin-card">
-                <div class="admin-card-head">
-                  <h2>Leads terbaru</h2>
-                  <button type="button" class="text-btn" id="jump-to-leads">Kelola semua</button>
-                </div>
-                <div id="recent-leads-list" class="recent-list"></div>
-              </div>
+          <div class="admin-toolbar">
+            <div class="toolbar-field">
+              <label for="leads-search" class="sr-only">Cari leads</label>
+              <input type="search" id="leads-search" placeholder="Cari nama, lokasi, pekerjaan, atau nomor">
             </div>
-          </section>
-
-          <section class="admin-panel" role="tabpanel" id="panel-leads" aria-labelledby="tab-btn-leads" hidden>
-            <div class="admin-toolbar">
-              <div class="toolbar-search">
-                <label for="lead-search" class="sr-only">Cari leads</label>
-                <input type="search" id="lead-search" placeholder="Cari nama, WhatsApp, lokasi, atau pekerjaan">
-              </div>
-              <div class="toolbar-filter">
-                <label for="lead-status-filter" class="sr-only">Saring status leads</label>
-                <select id="lead-status-filter"></select>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="add-lead-btn">Tambah leads</button>
+            <div class="toolbar-field toolbar-select">
+              <label for="leads-status-filter" class="sr-only">Filter status leads</label>
+              <select id="leads-status-filter">
+                <option value="Semua">Semua status</option>
+                <option value="Baru">Baru</option>
+                <option value="Dihubungi">Dihubungi</option>
+                <option value="Survei">Survei</option>
+                <option value="Penawaran">Penawaran</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Batal">Batal</option>
+              </select>
             </div>
-            <div class="leads-count-row">
-              <p class="meta-text" id="leads-count-text"></p>
-            </div>
-            <div id="leads-container" class="leads-container"></div>
-          </section>
+          </div>
 
-          <section class="admin-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-btn-projects" hidden>
-            <div class="admin-toolbar">
-              <p class="meta-text toolbar-note">Perubahan langsung tampil pada galeri website publik. Gambar preset adalah ilustrasi jenis pekerjaan.</p>
-              <button type="button" class="btn btn-primary btn-sm" id="add-project-btn">Tambah proyek</button>
-            </div>
-            <div id="admin-projects-grid" class="admin-projects-grid"></div>
-          </section>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Klien</th>
+                  <th scope="col">Pekerjaan &amp; Lokasi</th>
+                  <th scope="col">Kebutuhan</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body"></tbody>
+            </table>
+          </div>
+          <div id="leads-empty-state" class="empty-state" hidden>
+            <p>Belum ada data leads yang sesuai dengan filter saat ini.</p>
+          </div>
+        </section>
 
-          <section class="admin-panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-btn-settings" hidden>
-            <div class="settings-grid">
-              <form id="settings-form" class="admin-card form-stack" novalidate>
-                <div class="admin-card-head">
-                  <h2>Kontak perusahaan</h2>
+        <section id="panel-gallery" class="admin-panel" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+          <div class="admin-panel-head admin-head-row">
+            <div>
+              <h1>Galeri jenis pekerjaan</h1>
+              <p>Tambah, ubah, sembunyikan, atau hapus item galeri. Perubahan langsung tampil di halaman publik.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="open-add-gallery-btn">Tambah Item Galeri</button>
+          </div>
+
+          <div id="admin-gallery-list" class="admin-gallery-grid"></div>
+        </section>
+
+        <section id="panel-settings" class="admin-panel" role="tabpanel" aria-labelledby="tab-settings" hidden>
+          <div class="admin-panel-head">
+            <h1>Pengaturan perusahaan dan manajemen data</h1>
+            <p>Perbarui detail kontak publik, ekspor cadangan data JSON, atau kembalikan ke data awal demo.</p>
+          </div>
+
+          <div class="settings-grid">
+            <section class="admin-card" aria-labelledby="contact-settings-title">
+              <h2 id="contact-settings-title">Informasi kontak halaman publik</h2>
+              <form id="settings-form" class="stacked-form" novalidate>
+                <div class="form-field">
+                  <label for="setting-whatsapp">Nomor WhatsApp perusahaan (format 628...)</label>
+                  <input type="text" id="setting-whatsapp" name="whatsapp" inputmode="numeric" maxlength="16" placeholder="Kosongkan jika belum ada, contoh: 6281234567890">
+                  <span class="field-hint">Kosongkan kolom untuk menyembunyikan nomor. Hanya angka berawalan 628 (10 hingga 15 digit).</span>
                 </div>
-                <div class="field">
-                  <label for="set-wa">Nomor WhatsApp perusahaan</label>
-                  <input type="tel" id="set-wa" name="whatsapp" inputmode="numeric" placeholder="6281234567890" aria-describedby="set-wa-hint set-wa-err">
-                  <p class="field-hint" id="set-wa-hint">Format internasional tanpa tanda plus atau spasi, contoh 6281234567890. Kosongkan jika belum tersedia.</p>
-                  <p class="field-error" id="set-wa-err" role="alert" hidden></p>
+
+                <div class="form-field">
+                  <label for="setting-email">Email perusahaan</label>
+                  <input type="email" id="setting-email" name="email" maxlength="120" placeholder="Kosongkan jika belum tersedia">
                 </div>
-                <div class="field">
-                  <label for="set-email">Email perusahaan</label>
-                  <input type="email" id="set-email" name="email" placeholder="nama@domainperusahaan.co.id" aria-describedby="set-email-err">
-                  <p class="field-error" id="set-email-err" role="alert" hidden></p>
+
+                <div class="form-field">
+                  <label for="setting-address">Alamat kantor</label>
+                  <textarea id="setting-address" name="address" rows="3" maxlength="300" placeholder="Kosongkan jika belum tersedia"></textarea>
                 </div>
-                <div class="field">
-                  <label for="set-address">Alamat kantor atau workshop</label>
-                  <textarea id="set-address" name="address" rows="3" placeholder="Alamat lengkap perusahaan"></textarea>
+
+                <div class="form-field">
+                  <label for="setting-hours">Jam operasional</label>
+                  <input type="text" id="setting-hours" name="hours" maxlength="120" placeholder="Contoh: Senin hingga Sabtu, 08.00 - 17.00 WIB">
                 </div>
-                <div class="field">
-                  <label for="set-hours">Jam operasional</label>
-                  <input type="text" id="set-hours" name="hours" placeholder="Senin sampai Sabtu, 08.00 - 17.00 WIB">
-                </div>
-                <div class="form-actions-inline">
-                  <button type="submit" class="btn btn-primary">Simpan pengaturan</button>
-                  <button type="button" class="btn btn-outline" id="clear-settings-btn">Kosongkan kontak</button>
-                </div>
+
+                <div id="settings-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
               </form>
+            </section>
 
-              <aside class="admin-card settings-status-card" aria-label="Status tautan publik">
-                <h3>Status tombol WhatsApp publik</h3>
-                <p id="wa-config-status" class="prose-small"></p>
-                <dl class="settings-preview-list" id="settings-preview-list"></dl>
-              </aside>
-            </div>
-          </section>
+            <section class="admin-card" aria-labelledby="data-tools-title">
+              <h2 id="data-tools-title">Ekspor, impor, dan reset data</h2>
+              <p class="card-desc">Gunakan file JSON untuk memindahkan simulasi data antar browser atau mengembalikan data ke kondisi awal demo.</p>
 
-          <section class="admin-panel" role="tabpanel" id="panel-backup" aria-labelledby="tab-btn-backup" hidden>
-            <div class="backup-grid">
-              <div class="admin-card backup-card">
-                <h2>Export data JSON</h2>
-                <p class="prose-small">Unduh salinan seluruh pengaturan kontak, daftar proyek galeri, dan data leads saat ini dalam satu berkas JSON.</p>
-                <button type="button" class="btn btn-primary" id="export-json-btn">Export JSON</button>
-              </div>
-
-              <div class="admin-card backup-card">
-                <h2>Import data JSON</h2>
-                <p class="prose-small">Muat ulang berkas cadangan JSON yang sesuai skema. Data diperiksa sebelum menimpa penyimpanan lokal browser.</p>
-                <div class="field">
-                  <label for="import-json-input">Pilih berkas JSON</label>
-                  <input type="file" id="import-json-input" accept="application/json,.json">
+              <div class="data-tool-list">
+                <div class="data-tool-item">
+                  <div>
+                    <h3>Ekspor data JSON</h3>
+                    <p>Unduh seluruh data pengaturan kontak, galeri pekerjaan, dan daftar leads.</p>
+                  </div>
+                  <button type="button" class="btn btn-outline" id="export-json-btn">Unduh JSON</button>
                 </div>
-                <p id="import-status-msg" class="meta-text" role="status" aria-live="polite" hidden></p>
+
+                <div class="data-tool-item">
+                  <div>
+                    <h3>Impor data JSON</h3>
+                    <p>Muat ulang data dari berkas cadangan JSON yang valid.</p>
+                  </div>
+                  <div class="file-action">
+                    <label for="import-json-input" class="btn btn-outline">Pilih Berkas JSON</label>
+                    <input type="file" id="import-json-input" accept="application/json,.json" class="sr-only">
+                  </div>
+                </div>
+
+                <div class="data-tool-item">
+                  <div>
+                    <h3>Reset data demo</h3>
+                    <p>Hapus seluruh perubahan lokal dan kembalikan data contoh awal beserta kontak kosong.</p>
+                  </div>
+                  <button type="button" class="btn btn-danger-outline" id="reset-demo-btn">Reset Data Demo</button>
+                </div>
               </div>
 
-              <div class="admin-card backup-card backup-danger">
-                <h2>Reset data demo</h2>
-                <p class="prose-small">Mengembalikan seluruh data ke kondisi contoh awal (6 jenis pekerjaan, 5 leads contoh, dan kontak perusahaan kosong).</p>
-                <button type="button" class="btn btn-danger" id="reset-demo-btn">Reset data demo</button>
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
+              <div id="data-tools-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            </section>
+          </div>
+        </section>
+      </main>
     </div>
-  </section>
+  </div>
 
-  <dialog id="lead-dialog" class="app-dialog" aria-labelledby="lead-dialog-title">
-    <form id="lead-form" class="dialog-inner form-stack" method="dialog" novalidate>
-      <div class="dialog-head">
-        <h2 id="lead-dialog-title">Tambah leads manual</h2>
-        <button type="button" class="icon-btn" data-close-dialog="lead-dialog" aria-label="Tutup dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
+  <dialog id="login-dialog" class="modal-dialog" aria-labelledby="login-dialog-title">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="login-dialog-title">Login Dashboard Admin Demo</h2>
+        <button type="button" class="btn-icon" data-close-dialog="login-dialog" aria-label="Tutup dialog login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
-      <div class="form-row-two">
-        <div class="field">
-          <label for="ld-name">Nama calon klien <span class="req-mark" aria-hidden="true">*</span></label>
-          <input type="text" id="ld-name" required>
+      <p class="modal-desc">Masuk menggunakan kredensial akun demo yang telah ditetapkan untuk mengelola simulasi data lokal.</p>
+      <form id="login-form" class="stacked-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">Nama pengguna</label>
+          <input type="text" id="login-username" name="username" autocomplete="username" required>
         </div>
-        <div class="field">
-          <label for="ld-phone">Nomor WhatsApp <span class="req-mark" aria-hidden="true">*</span></label>
-          <input type="tel" id="ld-phone" inputmode="tel" placeholder="081234567890" required>
+        <div class="form-field">
+          <label for="login-password">Kata sandi</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
         </div>
-      </div>
-      <div class="form-row-two">
-        <div class="field">
-          <label for="ld-service">Jenis pekerjaan</label>
-          <select id="ld-service">
-            <option value="Konstruksi Sipil">Konstruksi Sipil</option>
-            <option value="Mechanical &amp; Electrical">Mechanical &amp; Electrical</option>
-            <option value="Renovasi &amp; Pemeliharaan">Renovasi &amp; Pemeliharaan</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
+        <div id="login-feedback" class="form-feedback" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog="login-dialog">Batal</button>
+          <button type="submit" class="btn btn-primary">Masuk</button>
         </div>
-        <div class="field">
-          <label for="ld-status">Status</label>
-          <select id="ld-status"></select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="ld-location">Lokasi proyek <span class="req-mark" aria-hidden="true">*</span></label>
-        <input type="text" id="ld-location" required>
-      </div>
-      <div class="field">
-        <label for="ld-needs">Kebutuhan dan catatan <span class="req-mark" aria-hidden="true">*</span></label>
-        <textarea id="ld-needs" rows="3" required></textarea>
-      </div>
-      <p id="ld-error" class="field-error" role="alert" hidden></p>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog="lead-dialog">Batal</button>
-        <button type="submit" class="btn btn-primary">Simpan leads</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="project-dialog" class="app-dialog" aria-labelledby="project-dialog-title">
-    <form id="project-form" class="dialog-inner form-stack" method="dialog" novalidate>
-      <div class="dialog-head">
-        <h2 id="project-dialog-title">Tambah proyek galeri</h2>
-        <button type="button" class="icon-btn" data-close-dialog="project-dialog" aria-label="Tutup dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <input type="hidden" id="pj-id">
-      <div class="field">
-        <label for="pj-title">Judul jenis pekerjaan <span class="req-mark" aria-hidden="true">*</span></label>
-        <input type="text" id="pj-title" required>
-      </div>
-      <div class="form-row-two">
-        <div class="field">
-          <label for="pj-category">Kategori</label>
-          <select id="pj-category">
-            <option value="Sipil">Sipil</option>
-            <option value="M&amp;E">M&amp;E</option>
-            <option value="Renovasi">Renovasi</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pj-preset">Ilustrasi preset lokal</label>
-          <select id="pj-preset"></select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="pj-image">Path atau URL gambar</label>
-        <input type="text" id="pj-image" placeholder="assets/img/sipil.webp">
-        <p class="field-hint">Gunakan path lokal assets/img/... atau tautan https:// yang valid.</p>
-      </div>
-      <div class="form-row-two">
-        <div class="field">
-          <label for="pj-position">Fokus gambar</label>
-          <select id="pj-position">
-            <option value="center center">Tengah</option>
-            <option value="left center">Sisi kiri</option>
-            <option value="right center">Sisi kanan</option>
-            <option value="center top">Bagian atas</option>
-          </select>
-        </div>
-        <div class="field checkbox-field">
-          <label for="pj-visible" class="checkbox-label">
-            <input type="checkbox" id="pj-visible" checked>
-            <span>Tampilkan di galeri publik</span>
-          </label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="pj-desc">Deskripsi singkat <span class="req-mark" aria-hidden="true">*</span></label>
-        <textarea id="pj-desc" rows="3" required></textarea>
-      </div>
-      <div class="field">
-        <label for="pj-scope">Ringkasan lingkup pekerjaan</label>
-        <input type="text" id="pj-scope" placeholder="Contoh: Fondasi, struktur beton, dinding, atap">
-      </div>
-      <p id="pj-error" class="field-error" role="alert" hidden></p>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog="project-dialog">Batal</button>
-        <button type="submit" class="btn btn-primary">Simpan proyek</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="confirm-dialog" class="app-dialog app-dialog-sm" aria-labelledby="confirm-dialog-title">
-    <div class="dialog-inner form-stack">
-      <div class="dialog-head">
-        <h2 id="confirm-dialog-title">Konfirmasi tindakan</h2>
-        <button type="button" class="icon-btn" data-close-dialog="confirm-dialog" aria-label="Tutup dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <p id="confirm-dialog-message" class="prose-small"></p>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog="confirm-dialog">Batal</button>
-        <button type="button" class="btn btn-danger" id="confirm-dialog-accept">Lanjutkan</button>
-      </div>
+      </form>
     </div>
   </dialog>
 
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/admin.js" defer></script>
+  <dialog id="lead-dialog" class="modal-dialog" aria-labelledby="lead-dialog-title">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="lead-dialog-title">Tambah lead manual</h2>
+        <button type="button" class="btn-icon" data-close-dialog="lead-dialog" aria-label="Tutup form lead">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="admin-lead-form" class="stacked-form" novalidate>
+        <div class="form-field">
+          <label for="admin-lead-name">Nama klien</label>
+          <input type="text" id="admin-lead-name" name="name" required maxlength="100">
+        </div>
+        <div class="form-field">
+          <label for="admin-lead-phone">Nomor WhatsApp</label>
+          <input type="tel" id="admin-lead-phone" name="phone" required maxlength="20" placeholder="6281234567890">
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="admin-lead-service">Jenis pekerjaan</label>
+            <select id="admin-lead-service" name="service" required>
+              <option value="Konstruksi Sipil">Konstruksi Sipil</option>
+              <option value="Mechanical & Electrical (M&E)">Mechanical &amp; Electrical (M&amp;E)</option>
+              <option value="Renovasi & Pemeliharaan">Renovasi &amp; Pemeliharaan</option>
+              <option value="Konsultasi & Survei Umum">Konsultasi &amp; Survei Umum</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="admin-lead-status">Status awal</label>
+            <select id="admin-lead-status" name="status" required>
+              <option value="Baru">Baru</option>
+              <option value="Dihubungi">Dihubungi</option>
+              <option value="Survei">Survei</option>
+              <option value="Penawaran">Penawaran</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Batal">Batal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="admin-lead-location">Lokasi proyek</label>
+          <input type="text" id="admin-lead-location" name="location" required maxlength="120">
+        </div>
+        <div class="form-field">
+          <label for="admin-lead-notes">Rincian kebutuhan</label>
+          <textarea id="admin-lead-notes" name="notes" rows="3" required maxlength="1000"></textarea>
+        </div>
+        <div id="admin-lead-feedback" class="form-feedback" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog="lead-dialog">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Lead</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="gallery-dialog" class="modal-dialog" aria-labelledby="gallery-dialog-title">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="gallery-dialog-title">Tambah item galeri</h2>
+        <button type="button" class="btn-icon" data-close-dialog="gallery-dialog" aria-label="Tutup form galeri">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="admin-gallery-form" class="stacked-form" novalidate>
+        <input type="hidden" id="gallery-item-id" name="id">
+        <div class="form-field">
+          <label for="gallery-item-title">Judul jenis pekerjaan</label>
+          <input type="text" id="gallery-item-title" name="title" required maxlength="100">
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="gallery-item-category">Kategori</label>
+            <select id="gallery-item-category" name="category" required>
+              <option value="Sipil">Sipil</option>
+              <option value="M&E">M&amp;E</option>
+              <option value="Renovasi">Renovasi</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="gallery-item-image">Aset ilustrasi</label>
+            <select id="gallery-item-image" name="image" required>
+              <option value="assets/img/layanan-sipil.webp">Ilustrasi Sipil (layanan-sipil.webp)</option>
+              <option value="assets/img/layanan-me.webp">Ilustrasi M&amp;E (layanan-me.webp)</option>
+              <option value="assets/img/layanan-renovasi.webp">Ilustrasi Renovasi (layanan-renovasi.webp)</option>
+              <option value="assets/img/hero-konstruksi.webp">Ilustrasi Konstruksi Umum (hero-konstruksi.webp)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="gallery-item-summary">Ringkasan lingkup pekerjaan</label>
+          <textarea id="gallery-item-summary" name="summary" rows="3" required maxlength="320"></textarea>
+        </div>
+        <div class="form-checkbox">
+          <input type="checkbox" id="gallery-item-visible" name="visible" checked>
+          <label for="gallery-item-visible">Tampilkan di halaman publik</label>
+        </div>
+        <div id="admin-gallery-feedback" class="form-feedback" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog="gallery-dialog">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Item</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="modal-dialog modal-dialog-sm" aria-labelledby="confirm-dialog-title">
+    <div class="modal-content">
+      <h2 id="confirm-dialog-title">Konfirmasi tindakan</h2>
+      <p id="confirm-dialog-message" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirm-cancel-btn">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirm-accept-btn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

@@ -1,998 +1,888 @@
-(function () {
-  var cfg = window.SBA_CONFIG;
-  var store = window.SBAData;
-  var activeTab = "summary";
-  var confirmCallback = null;
-  var lastFocusedEl = null;
-  var feedbackTimer = null;
+(function (global) {
+  'use strict';
 
-  var tabMeta = {
-    summary: {
-      title: "Ringkasan",
-      sub: "Seluruh angka dihitung langsung dari data yang tersimpan di browser ini."
-    },
-    leads: {
-      title: "Leads masuk",
-      sub: "Cari, saring, ubah status, hubungi lewat WhatsApp, tambah, atau hapus leads."
-    },
-    projects: {
-      title: "Galeri proyek",
-      sub: "Perubahan item langsung tercermin pada bagian galeri website publik."
-    },
-    settings: {
-      title: "Pengaturan kontak",
-      sub: "Atur nomor WhatsApp, email, alamat, dan jam operasional perusahaan."
-    },
-    backup: {
-      title: "Data & Cadangan",
-      sub: "Unduh cadangan JSON, muat ulang berkas dengan validasi, atau reset data demo."
-    }
-  };
+  const CONFIG = global.SBA.CONFIG;
+  const Data = global.SBA.Data;
+  let activeTab = 'overview';
+  let leadSearchQuery = '';
+  let leadStatusFilter = 'Semua';
+  let pendingConfirmAction = null;
 
-  function showFeedback(message, variant) {
-    var box = document.getElementById("admin-feedback");
-    if (!box) {
-      return;
-    }
-    var cls = variant === "danger" ? "notice-danger" : (variant === "info" ? "notice-info" : "notice-success");
-    box.className = "notice admin-feedback " + cls;
-    box.textContent = message;
-    box.hidden = false;
-    if (feedbackTimer) {
-      window.clearTimeout(feedbackTimer);
-    }
-    feedbackTimer = window.setTimeout(function () {
-      box.hidden = true;
-    }, 5000);
-  }
-
-  function openDialog(dialogId) {
-    var dialog = document.getElementById(dialogId);
-    if (!dialog) {
-      return;
-    }
-    lastFocusedEl = document.activeElement;
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
+  function isAuthenticated() {
+    try {
+      return global.sessionStorage.getItem(CONFIG.sessionKey) === 'authenticated';
+    } catch (err) {
+      return false;
     }
   }
 
-  function closeDialog(dialogId) {
-    var dialog = document.getElementById(dialogId);
-    if (!dialog) {
-      return;
-    }
-    if (typeof dialog.close === "function" && dialog.open) {
-      dialog.close();
-    } else {
-      dialog.removeAttribute("open");
-    }
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
-    }
-  }
-
-  function askConfirm(title, message, acceptLabel, onConfirm) {
-    document.getElementById("confirm-dialog-title").textContent = title;
-    document.getElementById("confirm-dialog-message").textContent = message;
-    document.getElementById("confirm-dialog-accept").textContent = acceptLabel || "Lanjutkan";
-    confirmCallback = onConfirm;
-    openDialog("confirm-dialog");
-  }
-
-  function showPublicView() {
-    document.getElementById("public-shell").hidden = false;
-    document.getElementById("admin-root").hidden = true;
-    if (window.location.hash === "#admin") {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-    if (window.SBASite && typeof window.SBASite.refresh === "function") {
-      window.SBASite.refresh();
-    }
-  }
-
-  function showAdminView() {
-    if (window.SBASite && typeof window.SBASite.closeMobileMenu === "function") {
-      window.SBASite.closeMobileMenu();
-    }
-    document.getElementById("public-shell").hidden = true;
-    document.getElementById("admin-root").hidden = false;
-    if (window.location.hash !== "#admin") {
-      history.replaceState(null, "", "#admin");
-    }
-    var session = store.getSession();
-    var loginView = document.getElementById("admin-login-view");
-    var dashView = document.getElementById("admin-dashboard-view");
-
-    if (session) {
-      loginView.hidden = true;
-      dashView.hidden = false;
-      document.getElementById("admin-user-label").textContent = session.username;
-      setActiveTab(activeTab);
-      renderAll();
-      var titleEl = document.getElementById("admin-page-title");
-      if (titleEl) {
-        titleEl.focus();
-      }
-    } else {
-      dashView.hidden = true;
-      loginView.hidden = false;
-      document.getElementById("login-error").hidden = true;
-      var heading = document.getElementById("admin-login-heading");
-      if (heading) {
-        heading.focus();
-      }
-    }
-    window.scrollTo(0, 0);
-  }
-
-  function setActiveTab(tabKey) {
-    if (!tabMeta[tabKey]) {
-      tabKey = "summary";
-    }
-    activeTab = tabKey;
-
-    document.querySelectorAll("[data-admin-tab]").forEach(function (btn) {
-      var selected = btn.getAttribute("data-admin-tab") === tabKey;
-      btn.setAttribute("aria-selected", String(selected));
-    });
-
-    Object.keys(tabMeta).forEach(function (key) {
-      var panel = document.getElementById("panel-" + key);
-      if (panel) {
-        panel.hidden = key !== tabKey;
-      }
-    });
-
-    document.getElementById("admin-page-title").textContent = tabMeta[tabKey].title;
-    document.getElementById("admin-page-sub").textContent = tabMeta[tabKey].sub;
-  }
-
-  function renderSummary(state) {
-    var totalLeads = state.leads.length;
-    var newLeads = state.leads.filter(function (l) {
-      return l.status === "Baru";
-    }).length;
-    var activeLeads = state.leads.filter(function (l) {
-      return cfg.activeStatuses.indexOf(l.status) >= 0;
-    }).length;
-    var visibleProjects = state.projects.filter(function (p) {
-      return p.visible !== false;
-    }).length;
-
-    var kpis = [
-      { label: "Total leads", value: totalLeads, note: "Seluruh data tersimpan lokal" },
-      { label: "Leads baru", value: newLeads, note: "Menunggu respons awal" },
-      { label: "Sedang berjalan", value: activeLeads, note: "Dihubungi, survei, penawaran" },
-      { label: "Proyek tampil", value: visibleProjects, note: "Dari " + state.projects.length + " item galeri" }
-    ];
-
-    var kpiGrid = document.getElementById("kpi-grid");
-    if (kpiGrid) {
-      kpiGrid.innerHTML = kpis.map(function (k) {
-        return (
-          "<div class=\"kpi-card\">" +
-          "<p class=\"kpi-label\">" + store.escapeHtml(k.label) + "</p>" +
-          "<p class=\"kpi-value\">" + String(k.value) + "</p>" +
-          "<p class=\"kpi-note\">" + store.escapeHtml(k.note) + "</p>" +
-          "</div>"
-        );
-      }).join("");
-    }
-
-    var counts = cfg.leadStatuses.map(function (status) {
-      return {
-        status: status,
-        count: state.leads.filter(function (l) {
-          return l.status === status;
-        }).length
-      };
-    });
-    var maxCount = counts.reduce(function (m, item) {
-      return Math.max(m, item.count);
-    }, 1);
-
-    var totalLabel = document.getElementById("chart-total-label");
-    if (totalLabel) {
-      totalLabel.textContent = "Total: " + String(totalLeads);
-    }
-
-    var chart = document.getElementById("leads-bar-chart");
-    if (chart) {
-      chart.innerHTML = counts.map(function (item) {
-        var pct = item.count === 0 ? 0 : Math.max(6, Math.round((item.count / maxCount) * 100));
-        var isAccent = item.status === "Baru";
-        return (
-          "<div class=\"bar-row\">" +
-          "<span class=\"bar-label\">" + store.escapeHtml(item.status) + "</span>" +
-          "<div class=\"bar-track\">" +
-          "<div class=\"bar-fill" + (isAccent ? " is-accent" : "") + "\" style=\"width: " + pct + "%;\"></div>" +
-          "</div>" +
-          "<span class=\"bar-count\">" + String(item.count) + "</span>" +
-          "</div>"
-        );
-      }).join("");
-      var desc = counts.map(function (c) {
-        return c.status + " " + c.count;
-      }).join(", ");
-      chart.setAttribute("aria-label", "Grafik batang jumlah leads per status: " + desc);
-    }
-
-    var recentList = document.getElementById("recent-leads-list");
-    if (recentList) {
-      var recent = state.leads.slice().sort(function (a, b) {
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-      }).slice(0, 5);
-
-      if (recent.length === 0) {
-        recentList.innerHTML = "<p class=\"meta-text\">Belum ada leads tercatat.</p>";
+  function setAuthenticated(status) {
+    try {
+      if (status) {
+        global.sessionStorage.setItem(CONFIG.sessionKey, 'authenticated');
       } else {
-        recentList.innerHTML = recent.map(function (lead) {
-          var badgeCls = store.statusClassName(lead.status);
-          return (
-            "<div class=\"recent-item\">" +
-            "<div>" +
-            "<p class=\"recent-name\">" + store.escapeHtml(lead.name) + "</p>" +
-            "<p class=\"recent-sub\">" + store.escapeHtml(lead.service) + " | " + store.escapeHtml(lead.location || "-") + "</p>" +
-            "</div>" +
-            "<span class=\"status-badge " + badgeCls + "\">" + store.escapeHtml(lead.status) + "</span>" +
-            "</div>"
-          );
-        }).join("");
+        global.sessionStorage.removeItem(CONFIG.sessionKey);
       }
+    } catch (err) {
+      return;
     }
   }
 
-  function leadChatUrl(lead) {
-    var msg = "Halo " + lead.name + ", kami dari C.V. Semesta Bangun Abadi menindaklanjuti permintaan " + lead.service + (lead.location ? " di " + lead.location : "") + ".";
-    return store.buildWhatsAppUrl(lead.phone, msg);
+  function openDialog(id) {
+    const dialog = document.getElementById(id);
+    if (dialog && typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    }
   }
 
-  function renderLeads(state) {
-    var searchEl = document.getElementById("lead-search");
-    var filterEl = document.getElementById("lead-status-filter");
-    var countEl = document.getElementById("leads-count-text");
-    var container = document.getElementById("leads-container");
-    if (!container) {
+  function closeDialog(id) {
+    const dialog = document.getElementById(id);
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+  }
+
+  function askConfirmation(title, message, onConfirm) {
+    const titleEl = document.getElementById('confirm-dialog-title');
+    const msgEl = document.getElementById('confirm-dialog-message');
+    if (titleEl) {
+      titleEl.textContent = title;
+    }
+    if (msgEl) {
+      msgEl.textContent = message;
+    }
+    pendingConfirmAction = onConfirm;
+    openDialog('confirm-dialog');
+  }
+
+  function showFeedback(el, type, text) {
+    if (!el) {
+      return;
+    }
+    el.className = 'form-feedback is-' + type;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function hideFeedback(el) {
+    if (el) {
+      el.hidden = true;
+      el.textContent = '';
+    }
+  }
+
+  function setActiveAdminTab(tabName) {
+    activeTab = tabName;
+    const buttons = Array.from(document.querySelectorAll('[data-admin-tab]'));
+    const panels = Array.from(document.querySelectorAll('.admin-panel'));
+
+    buttons.forEach(function (btn) {
+      const isSelected = btn.getAttribute('data-admin-tab') === tabName;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    panels.forEach(function (panel) {
+      panel.hidden = panel.id !== ('panel-' + tabName);
+    });
+  }
+
+  function syncRouteView() {
+    const publicShell = document.getElementById('public-shell');
+    const adminShell = document.getElementById('admin-shell');
+    if (!publicShell || !adminShell) {
       return;
     }
 
-    var query = searchEl ? searchEl.value.trim().toLowerCase() : "";
-    var statusFilter = filterEl ? filterEl.value : "Semua";
+    const isAdminRoute = global.location.hash === '#/admin';
 
-    var filtered = state.leads.filter(function (lead) {
-      var matchStatus = statusFilter === "Semua" || lead.status === statusFilter;
-      if (!matchStatus) {
+    if (isAdminRoute && isAuthenticated()) {
+      publicShell.hidden = true;
+      adminShell.hidden = false;
+      renderAdminDashboard();
+      global.scrollTo(0, 0);
+      return;
+    }
+
+    if (isAdminRoute && !isAuthenticated()) {
+      publicShell.hidden = false;
+      adminShell.hidden = true;
+      openDialog('login-dialog');
+      return;
+    }
+
+    publicShell.hidden = false;
+    adminShell.hidden = true;
+  }
+
+  function statusClassSuffix(status) {
+    return String(status || 'baru').toLowerCase();
+  }
+
+  function createStatusBadge(status) {
+    const badge = document.createElement('span');
+    badge.className = 'status-badge status-text-' + statusClassSuffix(status);
+    const dot = document.createElement('span');
+    dot.className = 'status-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = status;
+    badge.appendChild(dot);
+    badge.appendChild(text);
+    return badge;
+  }
+
+  function formatDate(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) {
+      return '-';
+    }
+    return date.toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  function renderOverview(state) {
+    const totalLeads = state.leads.length;
+    const newLeads = state.leads.filter(function (item) {
+      return item.status === 'Baru';
+    }).length;
+    const activeLeads = state.leads.filter(function (item) {
+      return CONFIG.activeStatuses.indexOf(item.status) !== -1;
+    }).length;
+    const visibleGallery = state.gallery.filter(function (item) {
+      return item.visible;
+    }).length;
+
+    const elTotal = document.getElementById('metric-total-leads');
+    const elNew = document.getElementById('metric-new-leads');
+    const elActive = document.getElementById('metric-active-leads');
+    const elGallery = document.getElementById('metric-visible-gallery');
+
+    if (elTotal) elTotal.textContent = String(totalLeads);
+    if (elNew) elNew.textContent = String(newLeads);
+    if (elActive) elActive.textContent = String(activeLeads);
+    if (elGallery) elGallery.textContent = String(visibleGallery);
+
+    const chartEl = document.getElementById('status-bar-chart');
+    if (chartEl) {
+      chartEl.textContent = '';
+      const maxCount = Math.max(
+        1,
+        ...CONFIG.allowedStatuses.map(function (st) {
+          return state.leads.filter(function (item) {
+            return item.status === st;
+          }).length;
+        })
+      );
+
+      CONFIG.allowedStatuses.forEach(function (st) {
+        const count = state.leads.filter(function (item) {
+          return item.status === st;
+        }).length;
+        const percent = Math.round((count / maxCount) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+
+        const label = document.createElement('span');
+        label.className = 'bar-label';
+        label.textContent = st;
+
+        const track = document.createElement('div');
+        track.className = 'bar-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill status-' + statusClassSuffix(st);
+        fill.style.width = (count > 0 ? Math.max(percent, 6) : 0) + '%';
+        track.appendChild(fill);
+
+        const countEl = document.createElement('span');
+        countEl.className = 'bar-count';
+        countEl.textContent = String(count);
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(countEl);
+        chartEl.appendChild(row);
+      });
+    }
+
+    const recentEl = document.getElementById('recent-leads-list');
+    if (recentEl) {
+      recentEl.textContent = '';
+      const latest = state.leads.slice(0, 5);
+      if (latest.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'card-desc';
+        empty.textContent = 'Belum ada leads tercatat.';
+        recentEl.appendChild(empty);
+        return;
+      }
+
+      latest.forEach(function (lead) {
+        const item = document.createElement('div');
+        item.className = 'recent-item';
+
+        const left = document.createElement('div');
+        const name = document.createElement('div');
+        name.className = 'recent-name';
+        name.textContent = lead.name;
+
+        const meta = document.createElement('div');
+        meta.className = 'recent-meta';
+        meta.textContent = lead.service + ' | ' + lead.location + ' | ' + formatDate(lead.createdAt);
+
+        left.appendChild(name);
+        left.appendChild(meta);
+
+        item.appendChild(left);
+        item.appendChild(createStatusBadge(lead.status));
+        recentEl.appendChild(item);
+      });
+    }
+  }
+
+  function renderLeadsTable(state) {
+    const tbody = document.getElementById('leads-table-body');
+    const emptyEl = document.getElementById('leads-empty-state');
+    if (!tbody || !emptyEl) {
+      return;
+    }
+
+    const query = leadSearchQuery.toLowerCase();
+    const filtered = state.leads.filter(function (lead) {
+      if (leadStatusFilter !== 'Semua' && lead.status !== leadStatusFilter) {
         return false;
       }
       if (!query) {
         return true;
       }
-      var hay = [lead.name, lead.phone, lead.service, lead.location, lead.needs].join(" ").toLowerCase();
-      return hay.indexOf(query) >= 0;
+      const haystack = [lead.name, lead.phone, lead.service, lead.location, lead.notes]
+        .join(' ')
+        .toLowerCase();
+      return haystack.indexOf(query) !== -1;
     });
 
-    if (countEl) {
-      countEl.textContent = "Menampilkan " + filtered.length + " dari " + state.leads.length + " leads.";
-    }
+    tbody.textContent = '';
+    emptyEl.hidden = filtered.length > 0;
 
-    if (filtered.length === 0) {
-      container.innerHTML = (
-        "<div class=\"empty-state\">" +
-        "<h3>Tidak ada leads yang sesuai</h3>" +
-        "<p>Ubah kata kunci pencarian, ubah filter status, atau tambah leads manual.</p>" +
-        "</div>"
+    filtered.forEach(function (lead) {
+      const tr = document.createElement('tr');
+
+      const tdClient = document.createElement('td');
+      const clientName = document.createElement('div');
+      clientName.className = 'cell-primary';
+      clientName.textContent = lead.name;
+      const clientPhone = document.createElement('div');
+      clientPhone.className = 'cell-secondary';
+      clientPhone.textContent = lead.phone ? ('+' + lead.phone) : 'Nomor tidak tersedia';
+      const clientDate = document.createElement('div');
+      clientDate.className = 'cell-secondary';
+      clientDate.textContent = formatDate(lead.createdAt);
+      tdClient.appendChild(clientName);
+      tdClient.appendChild(clientPhone);
+      tdClient.appendChild(clientDate);
+
+      const tdScope = document.createElement('td');
+      const serviceEl = document.createElement('div');
+      serviceEl.className = 'cell-primary';
+      serviceEl.textContent = lead.service;
+      const locEl = document.createElement('div');
+      locEl.className = 'cell-secondary';
+      locEl.textContent = lead.location;
+      tdScope.appendChild(serviceEl);
+      tdScope.appendChild(locEl);
+
+      const tdNotes = document.createElement('td');
+      const notesEl = document.createElement('div');
+      notesEl.className = 'cell-notes';
+      notesEl.textContent = lead.notes || '-';
+      tdNotes.appendChild(notesEl);
+
+      const tdStatus = document.createElement('td');
+      const select = document.createElement('select');
+      select.className = 'status-select';
+      select.setAttribute('aria-label', 'Ubah status untuk ' + lead.name);
+      CONFIG.allowedStatuses.forEach(function (st) {
+        const option = document.createElement('option');
+        option.value = st;
+        option.textContent = st;
+        if (st === lead.status) {
+          option.selected = true;
+        }
+        select.appendChild(option);
+      });
+      select.addEventListener('change', function () {
+        Data.updateLeadStatus(lead.id, select.value);
+        Data.showToast('Status lead diperbarui menjadi ' + select.value + '.');
+      });
+      tdStatus.appendChild(select);
+
+      const tdActions = document.createElement('td');
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'table-actions';
+
+      const waUrl = Data.buildWhatsAppUrl(
+        lead.phone,
+        'Halo ' + lead.name + ', kami dari C.V. Semesta Bangun Abadi menindaklanjuti permintaan konsultasi ' + lead.service + ' di ' + lead.location + '.'
       );
+      if (waUrl) {
+        const waBtn = document.createElement('a');
+        waBtn.className = 'btn btn-wa btn-sm';
+        waBtn.href = waUrl;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.textContent = 'Chat WhatsApp';
+        actionsWrap.appendChild(waBtn);
+      }
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'btn btn-danger-outline btn-sm';
+      deleteBtn.textContent = 'Hapus';
+      deleteBtn.addEventListener('click', function () {
+        askConfirmation(
+          'Hapus data lead',
+          'Hapus permintaan konsultasi dari "' + lead.name + '" dari daftar leads lokal?',
+          function () {
+            Data.deleteLead(lead.id);
+            Data.showToast('Data lead berhasil dihapus.');
+          }
+        );
+      });
+      actionsWrap.appendChild(deleteBtn);
+
+      tdActions.appendChild(actionsWrap);
+
+      tr.appendChild(tdClient);
+      tr.appendChild(tdScope);
+      tr.appendChild(tdNotes);
+      tr.appendChild(tdStatus);
+      tr.appendChild(tdActions);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderAdminGallery(state) {
+    const container = document.getElementById('admin-gallery-list');
+    if (!container) {
       return;
     }
 
-    function optionsHtml(selected) {
-      return cfg.leadStatuses.map(function (st) {
-        return "<option value=\"" + store.escapeHtml(st) + "\"" + (st === selected ? " selected" : "") + ">" + store.escapeHtml(st) + "</option>";
-      }).join("");
+    container.textContent = '';
+
+    if (state.gallery.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      const p = document.createElement('p');
+      p.textContent = 'Belum ada item galeri. Tambahkan item baru untuk ditampilkan di halaman publik.';
+      empty.appendChild(p);
+      container.appendChild(empty);
+      return;
     }
 
-    var rowsHtml = filtered.map(function (lead) {
-      var chatHref = leadChatUrl(lead);
-      var statusCls = store.statusClassName(lead.status);
-      return (
-        "<tr>" +
-        "<td>" +
-        "<div class=\"lead-name-cell\">" + store.escapeHtml(lead.name) + "</div>" +
-        "<div class=\"lead-meta-line\">" + store.escapeHtml(store.formatPhoneDisplay(lead.phone) || "-") + (lead.isSample ? " (nomor contoh)" : "") + "</div>" +
-        "<div class=\"lead-meta-line\">" + store.escapeHtml(store.formatDateTimeId(lead.createdAt)) + " | " + store.escapeHtml(lead.source) + "</div>" +
-        "</td>" +
-        "<td>" +
-        "<div><strong>" + store.escapeHtml(lead.service) + "</strong></div>" +
-        "<div class=\"lead-meta-line\">" + store.escapeHtml(lead.location || "-") + "</div>" +
-        "<div class=\"lead-meta-line\">" + store.escapeHtml(lead.needs) + "</div>" +
-        "</td>" +
-        "<td>" +
-        "<label class=\"sr-only\" for=\"tbl-st-" + store.escapeHtml(lead.id) + "\">Ubah status " + store.escapeHtml(lead.name) + "</label>" +
-        "<select id=\"tbl-st-" + store.escapeHtml(lead.id) + "\" class=\"status-select\" data-lead-status=\"" + store.escapeHtml(lead.id) + "\">" + optionsHtml(lead.status) + "</select>" +
-        "<div class=\"lead-meta-line\" style=\"margin-top:6px;\"><span class=\"status-badge " + statusCls + "\">" + store.escapeHtml(lead.status) + "</span></div>" +
-        "</td>" +
-        "<td>" +
-        "<div class=\"lead-actions-cell\">" +
-        (chatHref
-          ? "<a href=\"" + store.escapeHtml(chatHref) + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn btn-wa btn-sm\">Chat WA</a>"
-          : "") +
-        "<button type=\"button\" class=\"btn btn-danger-outline btn-sm\" data-lead-delete=\"" + store.escapeHtml(lead.id) + "\">Hapus</button>" +
-        "</div></td>" +
-        "</tr>"
-      );
-    }).join("");
+    state.gallery.forEach(function (item) {
+      const card = document.createElement('article');
+      card.className = 'admin-gallery-card' + (item.visible ? '' : ' is-hidden-item');
 
-    var cardsHtml = filtered.map(function (lead) {
-      var chatHref = leadChatUrl(lead);
-      var statusCls = store.statusClassName(lead.status);
-      return (
-        "<article class=\"lead-mobile-card\">" +
-        "<div class=\"lead-mobile-head\">" +
-        "<div>" +
-        "<p class=\"lead-name-cell\">" + store.escapeHtml(lead.name) + "</p>" +
-        "<p class=\"lead-meta-line\">" + store.escapeHtml(store.formatPhoneDisplay(lead.phone) || "-") + (lead.isSample ? " (nomor contoh)" : "") + "</p>" +
-        "</div>" +
-        "<span class=\"status-badge " + statusCls + "\">" + store.escapeHtml(lead.status) + "</span>" +
-        "</div>" +
-        "<div class=\"lead-mobile-details\">" +
-        "<p><strong>Pekerjaan:</strong> " + store.escapeHtml(lead.service) + "</p>" +
-        "<p><strong>Lokasi:</strong> " + store.escapeHtml(lead.location || "-") + "</p>" +
-        "<p><strong>Kebutuhan:</strong> " + store.escapeHtml(lead.needs) + "</p>" +
-        "<p class=\"lead-meta-line\">" + store.escapeHtml(store.formatDateTimeId(lead.createdAt)) + " | " + store.escapeHtml(lead.source) + "</p>" +
-        "</div>" +
-        "<div class=\"lead-mobile-actions\">" +
-        "<label class=\"sr-only\" for=\"mob-st-" + store.escapeHtml(lead.id) + "\">Ubah status " + store.escapeHtml(lead.name) + "</label>" +
-        "<select id=\"mob-st-" + store.escapeHtml(lead.id) + "\" class=\"status-select\" data-lead-status=\"" + store.escapeHtml(lead.id) + "\">" + optionsHtml(lead.status) + "</select>" +
-        "<div class=\"lead-mobile-btns\">" +
-        (chatHref
-          ? "<a href=\"" + store.escapeHtml(chatHref) + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn btn-wa btn-sm\">Chat WA</a>"
-          : "") +
-        "<button type=\"button\" class=\"btn btn-danger-outline btn-sm\" data-lead-delete=\"" + store.escapeHtml(lead.id) + "\">Hapus</button>" +
-        "</div></div></article>"
-      );
-    }).join("");
+      const frame = document.createElement('div');
+      frame.className = 'media-frame' + (item.cropClass ? ' ' + item.cropClass : '');
+      frame.setAttribute('data-fallback-label', 'Ilustrasi ' + item.category);
 
-    container.innerHTML = (
-      "<div class=\"leads-table-wrap\">" +
-      "<table class=\"leads-table\">" +
-      "<thead><tr><th scope=\"col\">Calon klien</th><th scope=\"col\">Kebutuhan proyek</th><th scope=\"col\">Status</th><th scope=\"col\">Tindakan</th></tr></thead>" +
-      "<tbody>" + rowsHtml + "</tbody></table></div>" +
-      "<div class=\"leads-cards-mobile\">" + cardsHtml + "</div>"
-    );
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = 'Ilustrasi ' + item.title;
+      img.width = 1100;
+      img.height = 825;
+      img.loading = 'lazy';
+      img.addEventListener('error', function () {
+        frame.classList.add('is-fallback');
+      });
+      frame.appendChild(img);
 
-    container.querySelectorAll("[data-lead-status]").forEach(function (sel) {
-      sel.addEventListener("change", function () {
-        var id = sel.getAttribute("data-lead-status");
-        var res = store.updateLeadStatus(id, sel.value);
-        if (res.ok) {
-          showFeedback("Status leads diperbarui menjadi " + sel.value + ".", "success");
-          renderAll();
+      const body = document.createElement('div');
+      body.className = 'admin-gallery-body';
+
+      const meta = document.createElement('div');
+      meta.className = 'gallery-meta';
+      const cat = document.createElement('span');
+      cat.textContent = item.category;
+      const vis = document.createElement('span');
+      vis.className = 'gallery-illustration-tag';
+      vis.textContent = item.visible ? 'Tampil di publik' : 'Disembunyikan';
+      meta.appendChild(cat);
+      meta.appendChild(vis);
+
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+
+      const summary = document.createElement('p');
+      summary.className = 'card-desc';
+      summary.textContent = item.summary;
+
+      const actions = document.createElement('div');
+      actions.className = 'admin-gallery-actions';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'btn btn-outline btn-sm';
+      toggleBtn.setAttribute('aria-pressed', item.visible ? 'true' : 'false');
+      toggleBtn.textContent = item.visible ? 'Sembunyikan' : 'Tampilkan';
+      toggleBtn.addEventListener('click', function () {
+        Data.toggleGalleryVisibility(item.id);
+        Data.showToast(item.visible ? 'Item disembunyikan dari publik.' : 'Item ditampilkan di halaman publik.');
+      });
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn btn-secondary btn-sm';
+      editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openGalleryEditor(item);
+      });
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'btn btn-danger-outline btn-sm';
+      deleteBtn.textContent = 'Hapus';
+      deleteBtn.addEventListener('click', function () {
+        askConfirmation(
+          'Hapus item galeri',
+          'Hapus "' + item.title + '" dari galeri jenis pekerjaan?',
+          function () {
+            Data.deleteGalleryItem(item.id);
+            Data.showToast('Item galeri berhasil dihapus.');
+          }
+        );
+      });
+
+      actions.appendChild(toggleBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      body.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(summary);
+      body.appendChild(actions);
+
+      card.appendChild(frame);
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+  }
+
+  function renderSettingsForm(state) {
+    const waInput = document.getElementById('setting-whatsapp');
+    const emailInput = document.getElementById('setting-email');
+    const addrInput = document.getElementById('setting-address');
+    const hoursInput = document.getElementById('setting-hours');
+
+    if (waInput) waInput.value = state.settings.whatsapp || '';
+    if (emailInput) emailInput.value = state.settings.email || '';
+    if (addrInput) addrInput.value = state.settings.address || '';
+    if (hoursInput) hoursInput.value = state.settings.hours || '';
+  }
+
+  function renderAdminDashboard() {
+    if (!isAuthenticated()) {
+      return;
+    }
+    const state = Data.loadData();
+    renderOverview(state);
+    renderLeadsTable(state);
+    renderAdminGallery(state);
+    renderSettingsForm(state);
+  }
+
+  function openGalleryEditor(item) {
+    const titleEl = document.getElementById('gallery-dialog-title');
+    const idInput = document.getElementById('gallery-item-id');
+    const titleInput = document.getElementById('gallery-item-title');
+    const catSelect = document.getElementById('gallery-item-category');
+    const imgSelect = document.getElementById('gallery-item-image');
+    const summaryInput = document.getElementById('gallery-item-summary');
+    const visibleCheck = document.getElementById('gallery-item-visible');
+    const feedback = document.getElementById('admin-gallery-feedback');
+
+    hideFeedback(feedback);
+
+    if (item) {
+      titleEl.textContent = 'Edit item galeri';
+      idInput.value = item.id;
+      titleInput.value = item.title;
+      catSelect.value = item.category;
+      imgSelect.value = CONFIG.allowedLocalImages.indexOf(item.image) !== -1
+        ? item.image
+        : CONFIG.allowedLocalImages[1];
+      summaryInput.value = item.summary;
+      visibleCheck.checked = Boolean(item.visible);
+    } else {
+      titleEl.textContent = 'Tambah item galeri';
+      idInput.value = '';
+      titleInput.value = '';
+      catSelect.value = 'Sipil';
+      imgSelect.value = 'assets/img/layanan-sipil.webp';
+      summaryInput.value = '';
+      visibleCheck.checked = true;
+    }
+
+    openDialog('gallery-dialog');
+  }
+
+  function setupAuthHandlers() {
+    const openLoginBtn = document.getElementById('open-login-btn');
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    const loginForm = document.getElementById('login-form');
+    const loginFeedback = document.getElementById('login-feedback');
+    const logoutBtn = document.getElementById('admin-logout-btn');
+
+    function handleOpenAdminEntry() {
+      if (isAuthenticated()) {
+        global.location.hash = '#/admin';
+        return;
+      }
+      hideFeedback(loginFeedback);
+      if (loginForm) {
+        loginForm.reset();
+      }
+      openDialog('login-dialog');
+    }
+
+    if (openLoginBtn) {
+      openLoginBtn.addEventListener('click', handleOpenAdminEntry);
+    }
+    if (mobileLoginBtn) {
+      mobileLoginBtn.addEventListener('click', handleOpenAdminEntry);
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const formData = new FormData(loginForm);
+        const username = String(formData.get('username') || '').trim();
+        const password = String(formData.get('password') || '');
+
+        if (!username || !password) {
+          showFeedback(loginFeedback, 'error', 'Nama pengguna dan kata sandi wajib diisi.');
+          return;
+        }
+
+        const userHash = await global.SBA.sha256Hex(username);
+        const passHash = await global.SBA.sha256Hex(password);
+
+        if (userHash === CONFIG.auth.usernameHash && passHash === CONFIG.auth.passwordHash) {
+          setAuthenticated(true);
+          loginForm.reset();
+          hideFeedback(loginFeedback);
+          closeDialog('login-dialog');
+          global.location.hash = '#/admin';
+          syncRouteView();
+          Data.showToast('Berhasil masuk ke Dashboard Admin Demo.');
         } else {
-          showFeedback(res.error || "Gagal memperbarui status.", "danger");
+          showFeedback(loginFeedback, 'error', 'Nama pengguna atau kata sandi tidak sesuai.');
         }
       });
-    });
-
-    container.querySelectorAll("[data-lead-delete]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-lead-delete");
-        var target = store.loadState().leads.find(function (l) {
-          return l.id === id;
-        });
-        if (!target) {
-          return;
-        }
-        askConfirm(
-          "Hapus leads",
-          "Yakin ingin menghapus data leads atas nama " + target.name + "?",
-          "Hapus",
-          function () {
-            var res = store.deleteLead(id);
-            if (res.ok) {
-              showFeedback("Leads berhasil dihapus.", "success");
-              renderAll();
-            } else {
-              showFeedback(res.error || "Gagal menghapus leads.", "danger");
-            }
-          }
-        );
-      });
-    });
-  }
-
-  function renderAdminProjects(state) {
-    var grid = document.getElementById("admin-projects-grid");
-    if (!grid) {
-      return;
-    }
-    if (state.projects.length === 0) {
-      grid.innerHTML = (
-        "<div class=\"empty-state\">" +
-        "<h3>Belum ada item galeri</h3>" +
-        "<p>Tambahkan jenis pekerjaan baru agar tampil pada halaman website publik.</p>" +
-        "</div>"
-      );
-      return;
     }
 
-    grid.innerHTML = state.projects.map(function (proj) {
-      var safeImg = store.sanitizeImageUrl(proj.image);
-      var pos = store.safeImagePosition(proj.imagePosition);
-      var visible = proj.visible !== false;
-      return (
-        "<article class=\"admin-project-card" + (visible ? "" : " is-hidden") + "\">" +
-        "<div class=\"media-frame\">" +
-        "<img src=\"" + store.escapeHtml(safeImg) + "\" width=\"1100\" height=\"825\" style=\"object-position: " + store.escapeHtml(pos) + ";\" alt=\"" + store.escapeHtml("Ilustrasi " + proj.title) + "\" loading=\"lazy\">" +
-        "</div>" +
-        "<div class=\"admin-project-body\">" +
-        "<div class=\"project-meta-row\">" +
-        "<span class=\"tag-cat\">" + store.escapeHtml(proj.category) + "</span>" +
-        "<span class=\"visibility-pill " + (visible ? "is-shown" : "is-hidden") + "\">" + (visible ? "Tampil" : "Disembunyikan") + "</span>" +
-        "</div>" +
-        "<h3>" + store.escapeHtml(proj.title) + (proj.isSample ? " <span class=\"tag-sample\">Contoh</span>" : "") + "</h3>" +
-        "<p class=\"project-desc\">" + store.escapeHtml(proj.description) + "</p>" +
-        "<div class=\"admin-project-actions\">" +
-        "<button type=\"button\" class=\"btn btn-outline btn-sm\" data-project-toggle=\"" + store.escapeHtml(proj.id) + "\" aria-pressed=\"" + String(visible) + "\">" + (visible ? "Sembunyikan" : "Tampilkan") + "</button>" +
-        "<button type=\"button\" class=\"btn btn-secondary btn-sm\" data-project-edit=\"" + store.escapeHtml(proj.id) + "\">Edit</button>" +
-        "<button type=\"button\" class=\"btn btn-danger-outline btn-sm\" data-project-delete=\"" + store.escapeHtml(proj.id) + "\">Hapus</button>" +
-        "</div></div></article>"
-      );
-    }).join("");
-
-    grid.querySelectorAll("[data-project-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-project-toggle");
-        var res = store.toggleProjectVisibility(id);
-        if (res.ok) {
-          showFeedback("Status tampil proyek diperbarui dan langsung tercermin di website publik.", "success");
-          renderAll();
-        }
-      });
-    });
-
-    grid.querySelectorAll("[data-project-edit]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-project-edit");
-        var proj = store.loadState().projects.find(function (p) {
-          return p.id === id;
-        });
-        if (proj) {
-          openProjectForm(proj);
-        }
-      });
-    });
-
-    grid.querySelectorAll("[data-project-delete]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-project-delete");
-        var proj = store.loadState().projects.find(function (p) {
-          return p.id === id;
-        });
-        if (!proj) {
-          return;
-        }
-        askConfirm(
-          "Hapus proyek galeri",
-          "Yakin ingin menghapus item galeri " + proj.title + "? Item ini juga akan hilang dari website publik.",
-          "Hapus",
-          function () {
-            var res = store.deleteProject(id);
-            if (res.ok) {
-              showFeedback("Item galeri berhasil dihapus.", "success");
-              renderAll();
-            }
-          }
-        );
-      });
-    });
-  }
-
-  function renderSettings(state) {
-    var s = state.settings;
-    var waInput = document.getElementById("set-wa");
-    var emailInput = document.getElementById("set-email");
-    var addrInput = document.getElementById("set-address");
-    var hoursInput = document.getElementById("set-hours");
-
-    if (waInput && document.activeElement !== waInput) {
-      waInput.value = s.whatsapp || "";
-    }
-    if (emailInput && document.activeElement !== emailInput) {
-      emailInput.value = s.email || "";
-    }
-    if (addrInput && document.activeElement !== addrInput) {
-      addrInput.value = s.address || "";
-    }
-    if (hoursInput && document.activeElement !== hoursInput) {
-      hoursInput.value = s.hours || "";
-    }
-
-    var hasWa = store.isValidCompanyWa(s.whatsapp);
-    var statusText = document.getElementById("wa-config-status");
-    if (statusText) {
-      statusText.textContent = hasWa
-        ? "Tombol Konsultasi WhatsApp publik aktif dan mengarah ke " + store.formatPhoneDisplay(s.whatsapp) + "."
-        : "Nomor WhatsApp perusahaan belum diisi. Tombol publik akan mengarahkan pengunjung ke formulir kontak dan menyimpan permintaan secara lokal.";
-    }
-
-    var preview = document.getElementById("settings-preview-list");
-    if (preview) {
-      var rows = [
-        { k: "WhatsApp", v: hasWa ? store.formatPhoneDisplay(s.whatsapp) : "Belum diisi" },
-        { k: "Email", v: s.email || "Belum diisi" },
-        { k: "Alamat", v: s.address || "Belum diisi" },
-        { k: "Jam operasional", v: s.hours || "Belum diisi" }
-      ];
-      preview.innerHTML = rows.map(function (r) {
-        return (
-          "<div class=\"settings-preview-row\">" +
-          "<dt>" + store.escapeHtml(r.k) + "</dt>" +
-          "<dd>" + store.escapeHtml(r.v) + "</dd>" +
-          "</div>"
-        );
-      }).join("");
-    }
-  }
-
-  function renderAll() {
-    var state = store.loadState();
-    renderSummary(state);
-    renderLeads(state);
-    renderAdminProjects(state);
-    renderSettings(state);
-  }
-
-  function openProjectForm(proj) {
-    var titleEl = document.getElementById("project-dialog-title");
-    var errEl = document.getElementById("pj-error");
-    errEl.hidden = true;
-    errEl.textContent = "";
-
-    document.getElementById("pj-id").value = proj ? proj.id : "";
-    document.getElementById("pj-title").value = proj ? proj.title : "";
-    document.getElementById("pj-category").value = proj ? proj.category : "Sipil";
-    document.getElementById("pj-image").value = proj ? proj.image : "assets/img/sipil.webp";
-    document.getElementById("pj-position").value = proj ? proj.imagePosition : "center center";
-    document.getElementById("pj-visible").checked = proj ? proj.visible !== false : true;
-    document.getElementById("pj-desc").value = proj ? proj.description : "";
-    document.getElementById("pj-scope").value = proj ? (proj.scope || "") : "";
-    document.getElementById("pj-preset").value = proj ? proj.image : "";
-
-    titleEl.textContent = proj ? "Edit proyek galeri" : "Tambah proyek galeri";
-    openDialog("project-dialog");
-  }
-
-  function populateSelectControls() {
-    var filterSel = document.getElementById("lead-status-filter");
-    if (filterSel) {
-      filterSel.innerHTML = ["Semua"].concat(cfg.leadStatuses).map(function (st) {
-        return "<option value=\"" + store.escapeHtml(st) + "\">" + store.escapeHtml(st === "Semua" ? "Semua status" : st) + "</option>";
-      }).join("");
-    }
-    var modalStatus = document.getElementById("ld-status");
-    if (modalStatus) {
-      modalStatus.innerHTML = cfg.leadStatuses.map(function (st) {
-        return "<option value=\"" + store.escapeHtml(st) + "\">" + store.escapeHtml(st) + "</option>";
-      }).join("");
-    }
-    var presetSel = document.getElementById("pj-preset");
-    if (presetSel) {
-      presetSel.innerHTML = "<option value=\"\">Pilih ilustrasi preset</option>" + cfg.illustrationPresets.map(function (p) {
-        return "<option value=\"" + store.escapeHtml(p.path) + "\">" + store.escapeHtml(p.label) + "</option>";
-      }).join("");
-    }
-  }
-
-  function setupAuth() {
-    var form = document.getElementById("admin-login-form");
-    var userInput = document.getElementById("login-username");
-    var passInput = document.getElementById("login-password");
-    var errBox = document.getElementById("login-error");
-    var toggleBtn = document.getElementById("password-toggle");
-
-    if (toggleBtn && passInput) {
-      toggleBtn.addEventListener("click", function () {
-        var showing = passInput.getAttribute("type") === "text";
-        passInput.setAttribute("type", showing ? "password" : "text");
-        toggleBtn.setAttribute("aria-pressed", String(!showing));
-        toggleBtn.textContent = showing ? "Lihat" : "Tutup";
-      });
-    }
-
-    if (form) {
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var u = userInput.value.trim();
-        var p = passInput.value;
-
-        if (!u || !p) {
-          errBox.textContent = "Username dan password wajib diisi.";
-          errBox.hidden = false;
-          return;
-        }
-
-        store.sha256Hex(p).then(function (digest) {
-          var validUser = u === cfg.adminAuth.username;
-          var validPass = digest === cfg.adminAuth.passwordSha256;
-
-          if (!validUser || !validPass) {
-            errBox.textContent = "Username atau password tidak sesuai.";
-            errBox.hidden = false;
-            passInput.value = "";
-            passInput.focus();
-            return;
-          }
-
-          errBox.hidden = true;
-          passInput.value = "";
-          passInput.setAttribute("type", "password");
-          toggleBtn.setAttribute("aria-pressed", "false");
-          toggleBtn.textContent = "Lihat";
-          store.setSession(u);
-          showAdminView();
-        });
-      });
-    }
-
-    function handleLogout() {
-      store.clearSession();
-      showAdminView();
-    }
-
-    var logoutBtn = document.getElementById("admin-logout-btn");
-    var logoutTop = document.getElementById("admin-logout-btn-top");
     if (logoutBtn) {
-      logoutBtn.addEventListener("click", handleLogout);
-    }
-    if (logoutTop) {
-      logoutTop.addEventListener("click", handleLogout);
+      logoutBtn.addEventListener('click', function () {
+        setAuthenticated(false);
+        global.location.hash = '#/';
+        syncRouteView();
+        Data.showToast('Sesi admin telah diakhiri.');
+      });
     }
   }
 
-  function setupDashboardEvents() {
-    document.querySelectorAll("[data-open-admin]").forEach(function (btn) {
-      btn.addEventListener("click", showAdminView);
-    });
-
-    document.querySelectorAll("[data-close-admin]").forEach(function (btn) {
-      btn.addEventListener("click", showPublicView);
-    });
-
-    document.querySelectorAll("[data-admin-tab]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setActiveTab(btn.getAttribute("data-admin-tab"));
-        renderAll();
+  function setupAdminInteractions() {
+    const closeButtons = Array.from(document.querySelectorAll('[data-close-dialog]'));
+    closeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-close-dialog');
+        closeDialog(id);
+        if (id === 'login-dialog' && global.location.hash === '#/admin' && !isAuthenticated()) {
+          global.location.hash = '#/';
+        }
       });
     });
 
-    var jumpLeads = document.getElementById("jump-to-leads");
-    if (jumpLeads) {
-      jumpLeads.addEventListener("click", function () {
-        setActiveTab("leads");
-        renderLeads(store.loadState());
+    const loginDialog = document.getElementById('login-dialog');
+    if (loginDialog) {
+      loginDialog.addEventListener('cancel', function () {
+        if (global.location.hash === '#/admin' && !isAuthenticated()) {
+          global.location.hash = '#/';
+        }
       });
     }
 
-    var searchInput = document.getElementById("lead-search");
-    var filterSel = document.getElementById("lead-status-filter");
+    const confirmCancel = document.getElementById('confirm-cancel-btn');
+    const confirmAccept = document.getElementById('confirm-accept-btn');
+    if (confirmCancel) {
+      confirmCancel.addEventListener('click', function () {
+        pendingConfirmAction = null;
+        closeDialog('confirm-dialog');
+      });
+    }
+    if (confirmAccept) {
+      confirmAccept.addEventListener('click', function () {
+        const action = pendingConfirmAction;
+        pendingConfirmAction = null;
+        closeDialog('confirm-dialog');
+        if (typeof action === 'function') {
+          action();
+        }
+      });
+    }
+
+    const navButtons = Array.from(document.querySelectorAll('[data-admin-tab]'));
+    navButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setActiveAdminTab(btn.getAttribute('data-admin-tab'));
+      });
+    });
+
+    const gotoLeadsBtn = document.getElementById('goto-leads-btn');
+    if (gotoLeadsBtn) {
+      gotoLeadsBtn.addEventListener('click', function () {
+        setActiveAdminTab('leads');
+      });
+    }
+
+    const searchInput = document.getElementById('leads-search');
+    const statusFilter = document.getElementById('leads-status-filter');
     if (searchInput) {
-      searchInput.addEventListener("input", function () {
-        renderLeads(store.loadState());
+      searchInput.addEventListener('input', function () {
+        leadSearchQuery = searchInput.value.trim();
+        renderLeadsTable(Data.loadData());
       });
     }
-    if (filterSel) {
-      filterSel.addEventListener("change", function () {
-        renderLeads(store.loadState());
+    if (statusFilter) {
+      statusFilter.addEventListener('change', function () {
+        leadStatusFilter = statusFilter.value;
+        renderLeadsTable(Data.loadData());
       });
     }
 
-    var addLeadBtn = document.getElementById("add-lead-btn");
+    const addLeadBtn = document.getElementById('open-add-lead-btn');
+    const leadForm = document.getElementById('admin-lead-form');
+    const leadFeedback = document.getElementById('admin-lead-feedback');
     if (addLeadBtn) {
-      addLeadBtn.addEventListener("click", function () {
-        document.getElementById("lead-form").reset();
-        document.getElementById("ld-error").hidden = true;
-        openDialog("lead-dialog");
+      addLeadBtn.addEventListener('click', function () {
+        hideFeedback(leadFeedback);
+        if (leadForm) {
+          leadForm.reset();
+        }
+        openDialog('lead-dialog');
       });
     }
 
-    var leadForm = document.getElementById("lead-form");
     if (leadForm) {
-      leadForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var name = document.getElementById("ld-name").value.trim();
-        var phone = document.getElementById("ld-phone").value.trim();
-        var service = document.getElementById("ld-service").value;
-        var status = document.getElementById("ld-status").value;
-        var location = document.getElementById("ld-location").value.trim();
-        var needs = document.getElementById("ld-needs").value.trim();
-        var err = document.getElementById("ld-error");
+      leadForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const formData = new FormData(leadForm);
+        const name = String(formData.get('name') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
+        const service = String(formData.get('service') || '').trim();
+        const status = String(formData.get('status') || 'Baru').trim();
+        const location = String(formData.get('location') || '').trim();
+        const notes = String(formData.get('notes') || '').trim();
 
-        if (name.length < 2 || !store.isValidLeadPhone(phone) || location.length < 2 || needs.length < 5) {
-          err.textContent = "Lengkapi nama, nomor WhatsApp valid, lokasi proyek, dan kebutuhan.";
-          err.hidden = false;
+        if (!name || !phone || !service || !location || !notes) {
+          showFeedback(leadFeedback, 'error', 'Lengkapi seluruh data lead terlebih dahulu.');
           return;
         }
-        err.hidden = true;
-        var res = store.addLead({
+        if (!Data.isValidClientPhone(phone)) {
+          showFeedback(leadFeedback, 'error', 'Nomor WhatsApp harus diawali 08 atau 628 (10 hingga 15 digit).');
+          return;
+        }
+
+        const result = Data.addLead({
           name: name,
           phone: phone,
           service: service,
           status: status,
           location: location,
-          needs: needs,
-          source: "Input manual"
+          notes: notes
         });
-        if (res.ok) {
-          closeDialog("lead-dialog");
-          showFeedback("Leads baru berhasil ditambahkan.", "success");
-          renderAll();
-        } else {
-          err.textContent = res.error || "Gagal menyimpan leads.";
-          err.hidden = false;
-        }
-      });
-    }
 
-    var addProjectBtn = document.getElementById("add-project-btn");
-    if (addProjectBtn) {
-      addProjectBtn.addEventListener("click", function () {
-        openProjectForm(null);
-      });
-    }
-
-    var presetSel = document.getElementById("pj-preset");
-    if (presetSel) {
-      presetSel.addEventListener("change", function () {
-        if (presetSel.value) {
-          document.getElementById("pj-image").value = presetSel.value;
-        }
-      });
-    }
-
-    var projectForm = document.getElementById("project-form");
-    if (projectForm) {
-      projectForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var id = document.getElementById("pj-id").value.trim();
-        var title = document.getElementById("pj-title").value.trim();
-        var category = document.getElementById("pj-category").value;
-        var image = document.getElementById("pj-image").value.trim();
-        var imagePosition = document.getElementById("pj-position").value;
-        var visible = document.getElementById("pj-visible").checked;
-        var description = document.getElementById("pj-desc").value.trim();
-        var scope = document.getElementById("pj-scope").value.trim();
-        var err = document.getElementById("pj-error");
-
-        if (title.length < 2 || description.length < 10) {
-          err.textContent = "Judul minimal 2 karakter dan deskripsi minimal 10 karakter.";
-          err.hidden = false;
+        if (!result.ok) {
+          showFeedback(leadFeedback, 'error', result.error || 'Gagal menyimpan lead.');
           return;
         }
-        err.hidden = true;
-        var existing = id ? store.loadState().projects.find(function (p) { return p.id === id; }) : null;
-        var res = store.saveProject({
-          id: id || undefined,
+
+        leadForm.reset();
+        closeDialog('lead-dialog');
+        Data.showToast('Lead manual berhasil ditambahkan.');
+      });
+    }
+
+    const addGalleryBtn = document.getElementById('open-add-gallery-btn');
+    const galleryForm = document.getElementById('admin-gallery-form');
+    const galleryFeedback = document.getElementById('admin-gallery-feedback');
+    if (addGalleryBtn) {
+      addGalleryBtn.addEventListener('click', function () {
+        openGalleryEditor(null);
+      });
+    }
+
+    if (galleryForm) {
+      galleryForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const formData = new FormData(galleryForm);
+        const id = String(formData.get('id') || '').trim();
+        const title = String(formData.get('title') || '').trim();
+        const category = String(formData.get('category') || '').trim();
+        const image = String(formData.get('image') || '').trim();
+        const summary = String(formData.get('summary') || '').trim();
+        const visible = document.getElementById('gallery-item-visible').checked;
+
+        if (!title || !summary) {
+          showFeedback(galleryFeedback, 'error', 'Judul dan ringkasan lingkup pekerjaan wajib diisi.');
+          return;
+        }
+
+        const result = Data.upsertGalleryItem({
+          id: id,
           title: title,
           category: category,
           image: image,
-          imagePosition: imagePosition,
-          visible: visible,
-          description: description,
-          scope: scope,
-          isSample: existing ? existing.isSample : false
+          summary: summary,
+          visible: visible
         });
-        if (res.ok) {
-          closeDialog("project-dialog");
-          showFeedback(id ? "Proyek galeri diperbarui." : "Proyek galeri ditambahkan.", "success");
-          renderAll();
-        } else {
-          err.textContent = res.error || "Gagal menyimpan proyek.";
-          err.hidden = false;
+
+        if (!result.ok) {
+          showFeedback(galleryFeedback, 'error', result.error || 'Gagal menyimpan item galeri.');
+          return;
         }
+
+        closeDialog('gallery-dialog');
+        Data.showToast(id ? 'Item galeri berhasil diperbarui.' : 'Item galeri baru berhasil ditambahkan.');
       });
     }
 
-    var settingsForm = document.getElementById("settings-form");
+    const settingsForm = document.getElementById('settings-form');
+    const settingsFeedback = document.getElementById('settings-feedback');
     if (settingsForm) {
-      settingsForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var waRaw = document.getElementById("set-wa").value.trim();
-        var emailVal = document.getElementById("set-email").value.trim();
-        var addressVal = document.getElementById("set-address").value.trim();
-        var hoursVal = document.getElementById("set-hours").value.trim();
-        var waErr = document.getElementById("set-wa-err");
-        var emailErr = document.getElementById("set-email-err");
-        var cleanWa = waRaw.replace(/\D/g, "");
+      settingsForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const formData = new FormData(settingsForm);
+        const whatsapp = String(formData.get('whatsapp') || '').trim().replace(/\D/g, '');
+        const email = String(formData.get('email') || '').trim();
+        const address = String(formData.get('address') || '').trim();
+        const hours = String(formData.get('hours') || '').trim();
 
-        if (waRaw && !store.isValidCompanyWa(cleanWa)) {
-          waErr.textContent = "Gunakan format angka internasional 628 diikuti 7 sampai 13 digit (contoh 6281234567890).";
-          waErr.hidden = false;
-          document.getElementById("set-wa").focus();
+        if (!Data.isValidCompanyWhatsApp(whatsapp)) {
+          showFeedback(settingsFeedback, 'error', 'Format nomor WhatsApp harus kosong atau diawali 628 dengan total 10 hingga 15 digit.');
           return;
         }
-        waErr.hidden = true;
 
-        if (emailVal && !store.isValidEmail(emailVal)) {
-          emailErr.textContent = "Format email belum valid.";
-          emailErr.hidden = false;
-          document.getElementById("set-email").focus();
+        if (!Data.isValidEmail(email)) {
+          showFeedback(settingsFeedback, 'error', 'Format alamat email tidak valid.');
           return;
         }
-        emailErr.hidden = true;
 
-        var res = store.saveSettings({
-          whatsapp: cleanWa,
-          email: emailVal,
-          address: addressVal,
-          hours: hoursVal
+        const result = Data.updateSettings({
+          whatsapp: whatsapp,
+          email: email,
+          address: address,
+          hours: hours
         });
-        if (res.ok) {
-          showFeedback("Pengaturan kontak disimpan dan langsung diterapkan pada website publik.", "success");
-          renderAll();
-        } else {
-          showFeedback(res.error || "Gagal menyimpan pengaturan.", "danger");
+
+        if (!result.ok) {
+          showFeedback(settingsFeedback, 'error', result.error || 'Gagal menyimpan pengaturan.');
+          return;
         }
+
+        showFeedback(settingsFeedback, 'success', 'Pengaturan perusahaan disimpan dan langsung diterapkan ke halaman publik.');
       });
     }
 
-    var clearBtn = document.getElementById("clear-settings-btn");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        askConfirm(
-          "Kosongkan kontak perusahaan",
-          "Nomor WhatsApp, email, alamat, dan jam operasional akan dikosongkan kembali pada website publik.",
-          "Kosongkan",
-          function () {
-            store.saveSettings({ whatsapp: "", email: "", address: "", hours: "" });
-            document.getElementById("set-wa").value = "";
-            document.getElementById("set-email").value = "";
-            document.getElementById("set-address").value = "";
-            document.getElementById("set-hours").value = "";
-            showFeedback("Data kontak dikosongkan.", "info");
-            renderAll();
-          }
-        );
-      });
-    }
+    const exportBtn = document.getElementById('export-json-btn');
+    const importInput = document.getElementById('import-json-input');
+    const resetBtn = document.getElementById('reset-demo-btn');
+    const toolsFeedback = document.getElementById('data-tools-feedback');
 
-    var exportBtn = document.getElementById("export-json-btn");
     if (exportBtn) {
-      exportBtn.addEventListener("click", function () {
-        var payload = JSON.stringify(store.exportPayload(), null, 2);
-        var blob = new Blob([payload], { type: "application/json;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        var dateStr = new Date().toISOString().slice(0, 10);
+      exportBtn.addEventListener('click', function () {
+        const state = Data.loadData();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
         a.href = url;
-        a.download = "semesta-bangun-abadi-data-" + dateStr + ".json";
+        a.download = 'semesta-bangun-abadi-data.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showFeedback("Berkas cadangan JSON berhasil diunduh.", "success");
+        showFeedback(toolsFeedback, 'success', 'Berkas JSON berhasil diunduh.');
       });
     }
 
-    var importInput = document.getElementById("import-json-input");
-    var importMsg = document.getElementById("import-status-msg");
     if (importInput) {
-      importInput.addEventListener("change", function () {
-        var file = importInput.files && importInput.files[0];
+      importInput.addEventListener('change', function () {
+        const file = importInput.files && importInput.files[0];
         if (!file) {
           return;
         }
-        var reader = new FileReader();
+        if (file.size > 1024 * 1024) {
+          showFeedback(toolsFeedback, 'error', 'Ukuran berkas melebihi batas 1 MB.');
+          importInput.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
         reader.onload = function () {
           try {
-            var parsed = JSON.parse(String(reader.result || ""));
-            var check = store.validateImportPayload(parsed);
-            if (!check.valid) {
-              importMsg.className = "field-error";
-              importMsg.textContent = "Import ditolak: " + check.error;
-              importMsg.hidden = false;
-              importInput.value = "";
-              return;
-            }
-            var res = store.saveState(check.data);
-            if (res.ok) {
-              importMsg.className = "meta-text";
-              importMsg.textContent = "Berhasil mengimpor " + check.summary.projects + " proyek dan " + check.summary.leads + " leads.";
-              importMsg.hidden = false;
-              showFeedback("Data JSON berhasil divalidasi dan diimpor.", "success");
-              renderAll();
+            const parsed = JSON.parse(String(reader.result || ''));
+            const result = Data.saveData(parsed, true);
+            if (!result.ok) {
+              showFeedback(toolsFeedback, 'error', result.error || 'Validasi skema JSON gagal.');
             } else {
-              importMsg.className = "field-error";
-              importMsg.textContent = res.error || "Gagal menyimpan hasil import.";
-              importMsg.hidden = false;
+              showFeedback(toolsFeedback, 'success', 'Data JSON berhasil diimpor dan diterapkan.');
             }
           } catch (err) {
-            importMsg.className = "field-error";
-            importMsg.textContent = "Format berkas bukan JSON yang valid.";
-            importMsg.hidden = false;
+            showFeedback(toolsFeedback, 'error', 'Berkas JSON tidak dapat dibaca. Pastikan format JSON valid.');
           }
-          importInput.value = "";
+          importInput.value = '';
         };
-        reader.readAsText(file, "utf-8");
+        reader.readAsText(file);
       });
     }
 
-    var resetBtn = document.getElementById("reset-demo-btn");
     if (resetBtn) {
-      resetBtn.addEventListener("click", function () {
-        askConfirm(
-          "Reset data demo",
-          "Seluruh perubahan leads, galeri proyek, dan pengaturan kontak pada browser ini akan diganti dengan data contoh awal.",
-          "Reset data",
+      resetBtn.addEventListener('click', function () {
+        askConfirmation(
+          'Reset seluruh data demo',
+          'Seluruh perubahan pengaturan kontak, galeri, dan leads di browser ini akan dikembalikan ke data awal demo. Lanjutkan?',
           function () {
-            store.resetDemoData();
-            showFeedback("Seluruh data demo dikembalikan ke kondisi awal.", "info");
-            renderAll();
+            Data.resetData();
+            showFeedback(toolsFeedback, 'success', 'Seluruh data berhasil dikembalikan ke kondisi awal demo.');
           }
         );
       });
     }
+  }
 
-    document.querySelectorAll("[data-close-dialog]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        closeDialog(btn.getAttribute("data-close-dialog"));
-      });
-    });
+  function initAdmin() {
+    setupAuthHandlers();
+    setupAdminInteractions();
+    syncRouteView();
 
-    var acceptBtn = document.getElementById("confirm-dialog-accept");
-    if (acceptBtn) {
-      acceptBtn.addEventListener("click", function () {
-        var fn = confirmCallback;
-        confirmCallback = null;
-        closeDialog("confirm-dialog");
-        if (typeof fn === "function") {
-          fn();
-        }
-      });
-    }
-
-    ["lead-dialog", "project-dialog", "confirm-dialog"].forEach(function (id) {
-      var dlg = document.getElementById(id);
-      if (dlg) {
-        dlg.addEventListener("click", function (ev) {
-          if (ev.target === dlg) {
-            closeDialog(id);
-          }
-        });
-      }
-    });
-
-    window.addEventListener("hashchange", function () {
-      if (window.location.hash === "#admin") {
-        showAdminView();
-      } else {
-        showPublicView();
+    global.addEventListener('hashchange', syncRouteView);
+    global.addEventListener('sba:data-updated', renderAdminDashboard);
+    global.addEventListener('storage', function (event) {
+      if (event.key === CONFIG.storageKey) {
+        renderAdminDashboard();
       }
     });
   }
 
-  function init() {
-    populateSelectControls();
-    setupAuth();
-    setupDashboardEvents();
-    if (window.location.hash === "#admin") {
-      showAdminView();
-    }
-  }
-
-  window.SBAAdmin = {
-    refresh: function () {
-      if (store.getSession()) {
-        renderAll();
-      }
-    }
+  global.SBA.Admin = {
+    init: initAdmin
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-})();
+  document.addEventListener('DOMContentLoaded', initAdmin);
+})(window);

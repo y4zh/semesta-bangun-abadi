@@ -1,175 +1,142 @@
-window.SBA_CONFIG = Object.freeze({
-  appName: "C.V. Semesta Bangun Abadi",
-  schemaVersion: 1,
-  storageKey: "sba_demo_state_v1",
-  sessionKey: "sba_demo_session_v1",
-  adminAuth: Object.freeze({
-    username: "admin.semesta",
-    passwordSha256: "04e7f992347ded8580a115cc888a2ff0cc616a55518c6c0ea0fd7ba8871d587b"
-  }),
-  leadStatuses: Object.freeze([
-    "Baru",
-    "Dihubungi",
-    "Survei",
-    "Penawaran",
-    "Selesai",
-    "Batal"
-  ]),
-  activeStatuses: Object.freeze(["Dihubungi", "Survei", "Penawaran"]),
-  galleryCategories: Object.freeze(["Sipil", "M&E", "Renovasi"]),
-  illustrationPresets: Object.freeze([
-    {
-      label: "Ilustrasi konstruksi gedung dan baja",
-      path: "assets/img/hero.webp",
-      defaultPosition: "center center"
-    },
-    {
-      label: "Ilustrasi pekerjaan sipil dan fondasi",
-      path: "assets/img/sipil.webp",
-      defaultPosition: "center center"
-    },
-    {
-      label: "Ilustrasi panel listrik dan ducting M&E",
-      path: "assets/img/me.webp",
-      defaultPosition: "center center"
-    },
-    {
-      label: "Ilustrasi renovasi fasad ruko dan atap",
-      path: "assets/img/renovasi.webp",
-      defaultPosition: "center center"
+(function (global) {
+  'use strict';
+
+  const CONFIG = Object.freeze({
+    appName: 'C.V. Semesta Bangun Abadi',
+    storageKey: 'sba_company_data_v1',
+    sessionKey: 'sba_admin_session_v1',
+    schemaVersion: 1,
+    auth: Object.freeze({
+      usernameHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
+      passwordHash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
+    }),
+    allowedCategories: Object.freeze(['Sipil', 'M&E', 'Renovasi']),
+    allowedStatuses: Object.freeze(['Baru', 'Dihubungi', 'Survei', 'Penawaran', 'Selesai', 'Batal']),
+    activeStatuses: Object.freeze(['Dihubungi', 'Survei', 'Penawaran']),
+    allowedLocalImages: Object.freeze([
+      'assets/img/hero-konstruksi.webp',
+      'assets/img/layanan-sipil.webp',
+      'assets/img/layanan-me.webp',
+      'assets/img/layanan-renovasi.webp'
+    ])
+  });
+
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+
+  function sha256Fallback(text) {
+    const encoder = new TextEncoder();
+    const bytes = encoder.encode(text);
+    const bitLength = bytes.length * 8;
+    const withOne = new Uint8Array(bytes.length + 1);
+    withOne.set(bytes);
+    withOne[bytes.length] = 0x80;
+
+    let paddedLength = withOne.length;
+    while (paddedLength % 64 !== 56) {
+      paddedLength += 1;
     }
-  ]),
-  clients: Object.freeze([
-    {
-      title: "Pemilik proyek perorangan",
-      description: "Pembangunan rumah tinggal, ruko, atau renovasi ruang dengan rincian biaya yang mudah dipahami."
-    },
-    {
-      title: "Pengembang dan pelaku bisnis",
-      description: "Konstruksi gudang, kantor, area usaha, dan pemeliharaan fasilitas operasional sesuai jadwal."
-    },
-    {
-      title: "Instansi pemerintah dan BUMN",
-      description: "Pekerjaan konstruksi serta perbaikan gedung dengan dokumentasi spesifikasi, K3, dan administrasi rapi."
-    },
-    {
-      title: "Subkontraktor sesama kontraktor",
-      description: "Dukungan pelaksanaan paket pekerjaan sipil, M&E, maupun finishing untuk mitra utama konstruksi."
+
+    const padded = new Uint8Array(paddedLength + 8);
+    padded.set(withOne);
+    const view = new DataView(padded.buffer);
+    const highBits = Math.floor(bitLength / 0x100000000);
+    const lowBits = bitLength >>> 0;
+    view.setUint32(paddedLength, highBits, false);
+    view.setUint32(paddedLength + 4, lowBits, false);
+
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+
+    let h0 = 0x6a09e667;
+    let h1 = 0xbb67ae85;
+    let h2 = 0x3c6ef372;
+    let h3 = 0xa54ff53a;
+    let h4 = 0x510e527f;
+    let h5 = 0x9b05688c;
+    let h6 = 0x1f83d9ab;
+    let h7 = 0x5be0cd19;
+
+    const w = new Uint32Array(64);
+
+    for (let offset = 0; offset < padded.length; offset += 64) {
+      for (let i = 0; i < 16; i += 1) {
+        w[i] = view.getUint32(offset + i * 4, false);
+      }
+      for (let i = 16; i < 64; i += 1) {
+        const s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+
+      let a = h0;
+      let b = h1;
+      let c = h2;
+      let d = h3;
+      let e = h4;
+      let f = h5;
+      let g = h6;
+      let h = h7;
+
+      for (let i = 0; i < 64; i += 1) {
+        const S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + k[i] + w[i]) >>> 0;
+        const S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+
+        h = g;
+        g = f;
+        f = e;
+        e = (d + temp1) >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (temp1 + temp2) >>> 0;
+      }
+
+      h0 = (h0 + a) >>> 0;
+      h1 = (h1 + b) >>> 0;
+      h2 = (h2 + c) >>> 0;
+      h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0;
+      h5 = (h5 + f) >>> 0;
+      h6 = (h6 + g) >>> 0;
+      h7 = (h7 + h) >>> 0;
     }
-  ]),
-  missions: Object.freeze([
-    {
-      title: "Mutu sesuai gambar dan spesifikasi",
-      description: "Material, dimensi struktur, dan kerapian finishing mengikuti gambar kerja serta RKS yang disepakati."
-    },
-    {
-      title: "Keselamatan dan kesehatan kerja (K3)",
-      description: "Penerapan alat pelindung diri, penataan area kerja aman, dan pengawasan rutin di lapangan."
-    },
-    {
-      title: "Serah terima sesuai jadwal dan biaya",
-      description: "Pengendalian progres harian dan pencatatan perubahan pekerjaan agar anggaran tidak melonjak tanpa izin."
-    },
-    {
-      title: "Komunikasi terbuka dengan klien",
-      description: "Laporan berkala berupa foto progres, daftar pekerjaan selesai, dan diskusi langsung saat ada kendala teknis."
+
+    return [h0, h1, h2, h3, h4, h5, h6, h7]
+      .map(function (num) {
+        return num.toString(16).padStart(8, '0');
+      })
+      .join('');
+  }
+
+  async function sha256Hex(value) {
+    const input = String(value || '');
+    if (global.crypto && global.crypto.subtle) {
+      const encoded = new TextEncoder().encode(input);
+      const buffer = await global.crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(buffer))
+        .map(function (b) {
+          return b.toString(16).padStart(2, '0');
+        })
+        .join('');
     }
-  ]),
-  values: Object.freeze([
-    {
-      title: "Mutu terukur",
-      description: "Setiap tahap diperiksa berdasarkan standar kerja lapangan, bukan perkiraan kasar."
-    },
-    {
-      title: "Keselamatan kerja",
-      description: "Disiplin penggunaan APD dan pengamanan area kerja untuk melindungi pekerja serta lingkungan sekitar."
-    },
-    {
-      title: "Tepat waktu",
-      description: "Rencana kerja disusun berurutan dengan target mingguan agar serah terima berjalan terarah."
-    },
-    {
-      title: "Biaya transparan",
-      description: "Item pekerjaan, volume, dan harga satuan diuraikan dalam RAB sebelum kontrak ditandatangani."
-    }
-  ]),
-  services: Object.freeze([
-    {
-      id: "sipil",
-      title: "Jasa Konstruksi Sipil",
-      summary: "Pekerjaan struktur bawah, struktur atas, rangka baja, dinding, atap, hingga penyelesaian arsitektural.",
-      items: [
-        "Pengukuran lahan, pemasangan bowplank, galian, dan pemadatan tanah",
-        "Fondasi batu kali, sloof, footplat, serta struktur beton bertulang",
-        "Pekerjaan kolom, balok, tangga, dan pengecoran pelat lantai",
-        "Fabrikasi dan pemasangan struktur rangka baja untuk gudang atau workshop",
-        "Pasangan bata merah atau bata ringan, plesteran, acian, dan waterproofing",
-        "Pemasangan rangka atap baja ringan atau besi serta penutup atap",
-        "Pekerjaan lantai keramik, granit, epoxy, dan perkerasan halaman",
-        "Saluran drainase, septic tank, pagar keliling, dan akses kendaraan"
-      ]
-    },
-    {
-      id: "me",
-      title: "Mechanical & Electrical",
-      summary: "Instalasi distribusi listrik, sistem perpipaan air, tata udara, serta proteksi keselamatan bangunan.",
-      items: [
-        "Perakitan dan pemasangan panel distribusi listrik (MDP, SDP, dan panel cabang)",
-        "Penarikan kabel feeder, tray kabel, instalasi titik lampu, dan stop kontak",
-        "Pemasangan sistem pentanahan (grounding) dan penangkal petir",
-        "Instalasi perpipaan air bersih, air kotor, air limbah, dan air hujan",
-        "Pemasangan pompa booster, pompa transfer, tangki air, dan roof drain",
-        "Instalasi tata udara (AC split, cassette, exhaust fan, dan ducting)",
-        "Instalasi sarana proteksi kebakaran dasar seperti jalur hydrant dan titik APAR",
-        "Pengujian tahanan isolasi, uji tekanan pipa, dan uji fungsi sebelum serah terima"
-      ]
-    },
-    {
-      id: "renovasi",
-      title: "Renovasi & Pemeliharaan",
-      summary: "Perbaikan, perubahan tata ruang, peremajaan fasad, dan perawatan berkala gedung aktif.",
-      items: [
-        "Perubahan tata ruang interior, pembongkaran partisi, dan penambahan ruangan",
-        "Peningkatan lantai atau perluasan bangunan menyesuaikan struktur eksisting",
-        "Renovasi fasad ruko, toko, kantor, dan pemasangan kanopi",
-        "Perbaikan atap bocor, penggantian genteng, talang, serta pelapisan anti bocor dak",
-        "Penggantian lantai keramik, plafon gypsum, kusen, pintu, dan jendela",
-        "Perbaikan retak non-struktural dan pengecatan ulang dalam maupun luar ruangan",
-        "Perbaikan instalasi listrik bermasalah, penggantian panel lama, dan kebocoran pipa",
-        "Perawatan rutin berkala gedung perkantoran, ruko, dan fasilitas operasional"
-      ]
-    }
-  ]),
-  workflow: Object.freeze([
-    {
-      step: 1,
-      title: "Konsultasi",
-      description: "Diskusi awal mengenai fungsi bangunan, perkiraan luas, lokasi proyek, dan target waktu pelaksanaan."
-    },
-    {
-      step: 2,
-      title: "Survei lokasi",
-      description: "Pemeriksaan kondisi lahan atau bangunan eksisting, akses material, serta pengambilan ukuran lapangan."
-    },
-    {
-      step: 3,
-      title: "Penawaran dan RAB",
-      description: "Penyusunan rincian item pekerjaan, volume, spesifikasi material, dan jadwal kerja untuk ditinjau bersama."
-    },
-    {
-      step: 4,
-      title: "Kontrak",
-      description: "Penandatanganan kesepakatan lingkup kerja, nilai kontrak, tahapan pembayaran, dan ketentuan garansi pemeliharaan."
-    },
-    {
-      step: 5,
-      title: "Pelaksanaan",
-      description: "Pekerjaan di lapangan sesuai gambar kerja, penerapan K3, pengawasan mutu, dan laporan progres berkala."
-    },
-    {
-      step: 6,
-      title: "Serah terima",
-      description: "Pemeriksaan akhir bersama klien, perbaikan daftar temuan jika ada, dan penandatanganan berita acara serah terima."
-    }
-  ])
-});
+    return sha256Fallback(input);
+  }
+
+  global.SBA = global.SBA || {};
+  global.SBA.CONFIG = CONFIG;
+  global.SBA.sha256Hex = sha256Hex;
+})(window);
